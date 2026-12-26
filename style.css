@@ -1,90 +1,89 @@
 /* ... existing code ... */
-@keyframes fadeIn {
-from {
-opacity: 0;
-transform: translateY(6px);
-}
-to {
-opacity: 1;
-transform: translateY(0);
-}
-}
-
-/* ================================= /
-/ DARK MODE (Dark Matcha Theme)     /
-/ ================================= */
-body.dark-mode {
-background-color: #151B14 !important;
-color: #EAF0E4 !important;
-}
-
-body.dark-mode #auth-screen {
-background: linear-gradient(180deg, #151B14 0%, #1B2319 55%, #222C20 100%) !important;
-}
-
-body.dark-mode header {
-background-color: rgba(25, 32, 23, 0.94) !important;
-border-color: rgba(163, 184, 108, 0.16) !important;
-}
-
-body.dark-mode .ig-bottom-bar {
-background: rgba(25, 32, 23, 0.96) !important;
-border-top-color: rgba(163, 184, 108, 0.16) !important;
-}
-
-body.dark-mode .glass-card {
-background: rgba(31, 40, 29, 0.92) !important;
-border-color: rgba(143, 175, 114, 0.22) !important;
-box-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.45) !important;
-}
-
-body.dark-mode .text-charcoal {
-color: #EAF0E4 !important;
-}
-
-body.dark-mode .text-stone-500,
-body.dark-mode .text-stone-600 {
-color: #AEBEA4 !important;
-}
-
-body.dark-mode .text-stone-400 {
-color: #85967B !important;
-}
-
-body.dark-mode .bg-cream-dark,
-body.dark-mode .bg-cream/60,
-body.dark-mode .bg-cream/70,
-body.dark-mode .bg-cream/40 {
-background-color: #263123 !important;
-color: #DCE5D5 !important;
-}
-
-body.dark-mode .bg-white {
-background-color: #1F281D !important;
-color: #EAF0E4 !important;
-}
-
-body.dark-mode input,
-body.dark-mode select,
-body.dark-mode textarea {
-background-color: #263123 !important;
-border-color: rgba(143, 175, 114, 0.28) !important;
-color: #EAF0E4 !important;
-}
-
-body.dark-mode .border-stone-100,
-body.dark-mode .border-stone-200,
-body.dark-mode .border-stone-200/80 {
-border-color: rgba(143, 175, 114, 0.18) !important;
-}
-
-body.dark-mode .bg-amber-50 {
-background-color: rgba(120, 88, 22, 0.25) !important;
-border-color: rgba(217, 174, 80, 0.35) !important;
-color: #F3DFB1 !important;
-}
-
 body.dark-mode .bg-red-50/50 {
 background-color: rgba(209, 73, 91, 0.14) !important;
 border-color: rgba(209, 73, 91, 0.3) !important;
+}
+
+/* Optimasi Kontras Tombol & Badge di Mode Malam */
+body.dark-mode #due-alert-action-btn,
+body.dark-mode #wl-alert-action-btn {
+background-color: #FFFFFF !important;
+color: #D1495B !important;
+}
+
+body.dark-mode #edit-balance-btn,
+body.dark-mode #cancel-vendor-btn,
+body.dark-mode #close-balance-modal,
+body.dark-mode #close-date-modal,
+body.dark-mode #close-doc-modal,
+body.dark-mode #settings-dark-mode-btn {
+background-color: #2E3B2B !important;
+color: #EAF0E4 !important;
+border: 1px solid rgba(143, 175, 114, 0.3) !important;
+}
+
+body.dark-mode #settings-dark-mode-btn:hover {
+background-color: #6A8D5E !important;
+color: #FFFFFF !important;
+}
+
+body.dark-mode #enable-web-notif-btn {
+background-color: rgba(143, 175, 114, 0.25) !important;
+color: #DCE6C1 !important;
+}
+
+body.dark-mode #enable-web-notif-btn:hover {
+background-color: #6A8D5E !important;
+color: #FFFFFF !important;
+}
+
+body.dark-mode #export-csv-btn,
+body.dark-mode .bg-sage-light {
+background-color: rgba(79, 119, 75, 0.28) !important;
+color: #B7E4B2 !important;
+}
+
+body.dark-mode #export-json-btn,
+body.dark-mode .bg-gold-light/40,
+body.dark-mode .bg-gold-light/50 {
+background-color: rgba(163, 184, 108, 0.25) !important;
+color: #E7F0CE !important;
+}
+
+body.dark-mode .bg-amber-100 {
+background-color: rgba(217, 174, 80, 0.25) !important;
+color: #F6E2A8 !important;
+}
+
+body.dark-mode .bg-red-100 {
+background-color: rgba(209, 73, 91, 0.28) !important;
+color: #FFB3BE !important;
+border-color: rgba(209, 73, 91, 0.45) !important;
+}
+
+body.dark-mode .bg-[#FDEBED] {
+background-color: rgba(209, 73, 91, 0.28) !important;
+color: #FFB3BE !important;
+}
+
+body.dark-mode .bg-[#FDF0F3] {
+background-color: rgba(232, 122, 144, 0.22) !important;
+color: #FFC9D4 !important;
+}
+
+body.dark-mode .bg-stone-200/70 {
+background-color: #313E2E !important;
+color: #DCE5D5 !important;
+}
+
+body.dark-mode .text-rosegold {
+color: #A8D08D !important;
+}
+
+body.dark-mode .text-sage {
+color: #9AD493 !important;
+}
+
+body.dark-mode .text-gold {
+color: #DCE6C1 !important;
 }
