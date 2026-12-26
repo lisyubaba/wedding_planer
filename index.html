@@ -6,11 +6,11 @@
   <title>WeddingPlan Dimas & Laily</title>
 
   <!-- PWA Meta Tags untuk Android & iPhone -->
-  <meta name="theme-color" content="#B76E79" />
+  <meta name="theme-color" content="#6A8D5E" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="WeddingPlan" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23B76E79'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='48' fill='%23FAF6F0'>💍</text></svg>" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236A8D5E'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='48' fill='%23F6F8F2'>💍</text></svg>" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -26,24 +26,28 @@
       theme: {
         extend: {
           colors: {
-            cream: '#FAF6F0',
-            'cream-dark': '#F2EAE0',
-            rosegold: '#B76E79',
-            'rosegold-dark': '#9A545F',
-            terracotta: '#C87D6B',
-            gold: '#C5A059',
-            'gold-light': '#E6D3A3',
-            sage: '#6B8E76',
-            'sage-light': '#E4EFE7',
-            charcoal: '#2D2A26',
+            cream: '#F5F7F1',
+            'cream-dark': '#E8EFE0',
+            rosegold: '#6A8D5E',
+            'rosegold-dark': '#4E6B44',
+            terracotta: '#85A676',
+            gold: '#A3B86C',
+            'gold-light': '#DCE6C1',
+            sage: '#4F774B',
+            'sage-light': '#E0ECE0',
+            charcoal: '#242B22',
+            alertred: '#D1495B',
+            'alertred-light': '#FDEBED',
+            alertpink: '#E87A90',
+            'alertpink-light': '#FDF0F3',
           },
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
             serif: ['Playfair Display', 'serif'],
           },
           boxShadow: {
-            soft: '0 10px 30px -10px rgba(183, 110, 121, 0.15)',
-            card: '0 4px 20px -4px rgba(45, 42, 38, 0.06)',
+            soft: '0 10px 30px -10px rgba(106, 141, 94, 0.2)',
+            card: '0 4px 20px -4px rgba(36, 43, 34, 0.06)',
           }
         }
       }
@@ -53,15 +57,18 @@
   <style>
     html, body {
       max-width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
+      overflow-y: auto;
       font-size: 16px;
       -webkit-text-size-adjust: 100%;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
     }
     body {
-      background-color: #FAF6F0;
-      color: #2D2A26;
+      background-color: #F5F7F1;
+      color: #242B22;
       -webkit-tap-highlight-color: transparent;
-      overscroll-behavior-y: contain;
+      min-height: 100dvh;
     }
     .safe-bottom {
       padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
@@ -90,7 +97,10 @@
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(197, 160, 89, 0.2);
+      border: 1px solid rgba(106, 141, 94, 0.22);
+    }
+    .gradient-hero {
+      background: linear-gradient(135deg, #4E6B44 0%, #6A8D5E 55%, #8FAF72 100%);
     }
     .gradient-hero {
       background: linear-gradient(135deg, #B76E79 0%, #C87D6B 55%, #C5A059 100%);
@@ -119,7 +129,7 @@
   <!-- ========================= -->
   <!-- 1. HALAMAN LOGIN / AUTH   -->
   <!-- ========================= -->
-  <div id="auth-screen" class="min-h-screen flex flex-col justify-center items-center p-5 bg-gradient-to-b from-[#FAF6F0] via-[#F6EFE6] to-[#EFE3D5]">
+  <div id="auth-screen" class="min-h-screen flex flex-col justify-center items-center p-5 bg-gradient-to-b from-[#F5F7F1] via-[#EDF2E5] to-[#DFE8D4]">
     <div class="w-full max-w-md glass-card rounded-3xl p-7 shadow-soft fade-in">
       <!-- Brand Logo -->
       <div class="text-center mb-7">
@@ -230,7 +240,7 @@
           <!-- Tombol Notifikasi -->
           <button id="open-notif-btn" class="relative w-11 h-11 rounded-xl bg-cream-dark text-charcoal flex items-center justify-center hover:bg-rosegold/15 hover:text-rosegold transition">
             <i class="fa-regular fa-bell text-xl"></i>
-            <span id="notif-badge" class="hidden absolute -top-1 -right-1 min-w-[20px] h-[20px] px-1 rounded-full bg-red-500 text-white text-[11px] font-bold flex items-center justify-center shadow ring-2 ring-white">0</span>
+            <span id="notif-badge" class="hidden absolute -top-1 -right-1 min-w-[20px] h-[20px] px-1 rounded-full bg-alertred text-white text-[11px] font-bold flex items-center justify-center shadow ring-2 ring-white">0</span>
           </button>
 
           <!-- Tombol Logout -->
@@ -248,7 +258,7 @@
       <section id="view-dashboard" class="space-y-5 fade-in">
 
         <!-- Banner Peringatan Tagihan Jatuh Tempo (Muncul Otomatis) -->
-        <div id="due-alert-banner" class="hidden rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-red-500 to-amber-500 text-white shadow-soft">
+        <div id="due-alert-banner" class="hidden rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-[#D1495B] to-[#E87A90] text-white shadow-soft">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-3">
               <div class="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0">
@@ -259,14 +269,14 @@
                 <p id="due-alert-desc" class="text-xs text-white/90 mt-0.5">Segera lunasi agar persiapan pernikahan tetap lancar.</p>
               </div>
             </div>
-            <button id="due-alert-action-btn" class="px-3 py-2 rounded-xl bg-white text-red-600 text-xs font-bold shadow-sm hover:bg-cream transition shrink-0">
+            <button id="due-alert-action-btn" class="px-3 py-2 rounded-xl bg-white text-[#D1495B] text-xs font-bold shadow-sm hover:bg-alertred-light transition shrink-0">
               Lihat Tagihan
             </button>
           </div>
         </div>
 
         <!-- Banner Peringatan Vendor Waiting List Menjelang Hari H (Muncul Otomatis) -->
-        <div id="wl-alert-banner" class="hidden rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-soft">
+        <div id="wl-alert-banner" class="hidden rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-[#E87A90] to-[#F497A9] text-white shadow-soft">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-3">
               <div class="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0">
@@ -277,7 +287,7 @@
                 <p id="wl-alert-desc" class="text-xs text-white/90 mt-0.5">Hari H semakin dekat, segera pastikan vendor pilihan Anda.</p>
               </div>
             </div>
-            <button id="wl-alert-action-btn" class="px-3 py-2 rounded-xl bg-white text-purple-700 text-xs font-bold shadow-sm hover:bg-cream transition shrink-0">
+            <button id="wl-alert-action-btn" class="px-3 py-2 rounded-xl bg-white text-[#D1495B] text-xs font-bold shadow-sm hover:bg-alertpink-light transition shrink-0">
               Lihat Waiting List
             </button>
           </div>
@@ -353,12 +363,12 @@
             <div id="count-dp" class="text-[11px] text-stone-400 mt-0.5">0 vendor DP</div>
           </div>
 
-          <div class="glass-card rounded-2xl p-4 shadow-card border-l-4 border-l-rosegold">
+          <div class="glass-card rounded-2xl p-4 shadow-card border-l-4 border-l-[#D1495B]">
             <div class="flex items-center justify-between text-xs text-stone-500 font-medium">
               <span>Belum Dibayar / Sisa</span>
-              <i class="fa-solid fa-triangle-exclamation text-rosegold text-sm"></i>
+              <i class="fa-solid fa-triangle-exclamation text-[#D1495B] text-sm"></i>
             </div>
-            <div id="sum-remaining" class="text-lg font-bold text-rosegold mt-1.5">Rp 0</div>
+            <div id="sum-remaining" class="text-lg font-bold text-[#D1495B] mt-1.5">Rp 0</div>
             <div id="sum-total-budget" class="text-[11px] text-stone-400 mt-0.5">Total: Rp 0</div>
           </div>
         </div>
@@ -787,7 +797,7 @@
     // --- Daftarkan Manifest PWA Dinamis (Blob URL agar aman dalam 1 file) ---
     function registerDynamicPWA() {
       try {
-        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#B76E79"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="96" fill="#FAF6F0">💍</text></svg>`;
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#6A8D5E"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="96" fill="#F5F7F1">💍</text></svg>`;
         const iconUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(iconSvg)}`;
         const manifest = {
           name: 'WeddingPlan Dimas & Laily',
@@ -795,8 +805,8 @@
           description: 'Aplikasi Persiapan Pernikahan Offline & Online',
           start_url: '.',
           display: 'standalone',
-          background_color: '#FAF6F0',
-          theme_color: '#B76E79',
+          background_color: '#F5F7F1',
+          theme_color: '#6A8D5E',
           icons: [
             { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
             { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
@@ -1489,38 +1499,38 @@
         if (dueInfo.status === 'PAID') {
           dueBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-sage-light text-sage text-[10px] font-bold"><i class="fa-solid fa-check mr-1"></i>Lunas</span>`;
         } else if (dueInfo.status === 'OVERDUE') {
-          dueBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-red-600 text-white text-[10px] font-bold animate-pulse"><i class="fa-solid fa-circle-exclamation mr-1"></i>TERLAMBAT ${Math.abs(dueInfo.daysDiff)} Hari</span>`;
+          dueBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-[#D1495B] text-white text-[10px] font-bold animate-pulse"><i class="fa-solid fa-circle-exclamation mr-1"></i>TERLAMBAT ${Math.abs(dueInfo.daysDiff)} Hari</span>`;
         } else if (dueInfo.status === 'DUE_TODAY') {
-          dueBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-orange-500 text-white text-[10px] font-bold"><i class="fa-solid fa-clock mr-1"></i>Jatuh Tempo HARI INI</span>`;
+          dueBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-[#E05263] text-white text-[10px] font-bold"><i class="fa-solid fa-clock mr-1"></i>Jatuh Tempo HARI INI</span>`;
         } else if (dueInfo.status === 'DUE_7') {
-          dueBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-bold"><i class="fa-solid fa-hourglass-half mr-1"></i>H-7 Pelunasan</span>`;
+          dueBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-[#FDF0F3] text-[#D1495B] border border-[#E87A90]/40 text-[10px] font-bold"><i class="fa-solid fa-hourglass-half mr-1"></i>H-7 Pelunasan</span>`;
         } else if (dueInfo.status === 'DUE_14') {
-          dueBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-yellow-100 text-yellow-800 border border-yellow-300 text-[10px] font-bold"><i class="fa-solid fa-bell mr-1"></i>H-14 Pelunasan</span>`;
+          dueBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-[#FDF0F3] text-[#C05269] border border-[#E87A90]/30 text-[10px] font-bold"><i class="fa-solid fa-bell mr-1"></i>H-14 Pelunasan</span>`;
         } else if (dueInfo.status === 'SAFE' && v.dueDate) {
           dueBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-cream-dark text-stone-500 text-[10px] font-medium"><i class="fa-regular fa-calendar mr-1"></i>Deadline: ${formatDateIndo(v.dueDate)}</span>`;
         }
 
         let wlBadgeHtml = '';
         if (wlInfo.status === 'WL_14') {
-          wlBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-purple-600 text-white text-[10px] font-bold animate-pulse"><i class="fa-solid fa-triangle-exclamation mr-1"></i>H-2 Minggu Hari H</span>`;
+          wlBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-[#D1495B] text-white text-[10px] font-bold animate-pulse"><i class="fa-solid fa-triangle-exclamation mr-1"></i>H-2 Minggu Hari H</span>`;
         } else if (wlInfo.status === 'WL_30') {
-          wlBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-purple-100 text-purple-800 border border-purple-300 text-[10px] font-bold"><i class="fa-solid fa-clock mr-1"></i>H-1 Bulan Hari H</span>`;
+          wlBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-[#FDF0F3] text-[#D1495B] border border-[#E87A90]/40 text-[10px] font-bold"><i class="fa-solid fa-clock mr-1"></i>H-1 Bulan Hari H</span>`;
         } else if (wlInfo.status === 'WL_60') {
-          wlBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-blue-100 text-blue-800 border border-blue-300 text-[10px] font-bold"><i class="fa-regular fa-clock mr-1"></i>H-2 Bulan Hari H</span>`;
+          wlBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-[#FDF0F3] text-[#E87A90] border border-[#E87A90]/30 text-[10px] font-bold"><i class="fa-regular fa-clock mr-1"></i>H-2 Bulan Hari H</span>`;
         }
 
         const payBadgeClass = v.paymentStatus === 'Lunas'
           ? 'bg-sage-light text-sage'
           : v.paymentStatus === 'Sudah DP'
             ? 'bg-gold-light/50 text-amber-800'
-            : 'bg-red-50 text-red-600';
+            : 'bg-[#FDEBED] text-[#D1495B]';
 
         const procBadgeClass = v.processStatus === 'Sudah Dapat'
           ? 'bg-rosegold/10 text-rosegold'
           : 'bg-stone-200/70 text-stone-600';
 
         return `
-          <div class="glass-card rounded-3xl p-4 shadow-card hover:shadow-soft transition ${dueInfo.status === 'OVERDUE' ? 'border border-red-300' : dueInfo.status === 'DUE_TODAY' ? 'border border-orange-300' : wlInfo.status === 'WL_14' ? 'border border-purple-300' : ''}">
+          <div class="glass-card rounded-3xl p-4 shadow-card hover:shadow-soft transition ${dueInfo.status === 'OVERDUE' ? 'border border-[#D1495B]/50' : dueInfo.status === 'DUE_TODAY' ? 'border border-[#E87A90]/60' : wlInfo.status === 'WL_14' ? 'border border-[#E87A90]/60' : ''}">
             <div class="flex items-start justify-between gap-2 mb-2.5">
               <div>
                 <div class="flex flex-wrap items-center gap-1.5 mb-1">
@@ -1552,7 +1562,7 @@
               </div>
               <div class="min-w-0">
                 <div class="text-[9px] sm:text-[10px] text-stone-400">Kurang Bayar</div>
-                <div class="text-[11px] sm:text-xs font-bold text-rosegold break-words">${formatRupiah(remaining)}</div>
+                <div class="text-[11px] sm:text-xs font-bold ${remaining > 0 ? 'text-[#D1495B]' : 'text-sage'} break-words">${formatRupiah(remaining)}</div>
               </div>
             </div>
             ${v.notes ? `<p class="text-[11px] text-stone-500 bg-cream/40 rounded-xl px-3 py-2 mb-2.5 leading-snug"><i class="fa-regular fa-note-sticky mr-1.5 text-stone-400"></i>${v.notes}</p>` : ''}
@@ -1578,9 +1588,9 @@
         const isDue = n.type === 'due';
         const isWaiting = n.type === 'waiting';
         const iconBg = isDue
-          ? 'bg-red-100 text-red-600'
+          ? 'bg-[#FDEBED] text-[#D1495B]'
           : isWaiting
-            ? 'bg-purple-100 text-purple-700'
+            ? 'bg-[#FDF0F3] text-[#E87A90]'
             : 'bg-rosegold/15 text-rosegold';
         const iconClass = isDue
           ? 'fa-solid fa-bell-concierge'
@@ -1588,7 +1598,7 @@
             ? 'fa-solid fa-hourglass-half'
             : 'fa-regular fa-user';
         return `
-          <div class="flex items-start gap-3 p-3 rounded-2xl ${isDue ? 'bg-red-50/70 border border-red-100' : isWaiting ? 'bg-purple-50/70 border border-purple-100' : 'bg-cream/60'}">
+          <div class="flex items-start gap-3 p-3 rounded-2xl ${isDue ? 'bg-[#FDEBED]/80 border border-[#D1495B]/20' : isWaiting ? 'bg-[#FDF0F3]/80 border border-[#E87A90]/25' : 'bg-cream/60'}">
             <div class="w-8 h-8 rounded-full ${iconBg} flex items-center justify-center text-xs shrink-0">
               <i class="${iconClass}"></i>
             </div>
