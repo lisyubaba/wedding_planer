@@ -65,22 +65,22 @@ const DEFAULT_VENDORS = [
 ];
 
 const DEFAULT_DOCS = [
-  { id: 'd-1', stage: '1. Cek & Perbaikan Data (Disdukcapil)', title: 'Cocokkan Nama & Tanggal Lahir (KTP, KK, Akta, Ijazah)', note: 'Pastikan semua ejaan sama persis sebelum daftar nikah.', done: false, by: null },
-  { id: 'd-2', stage: '1. Cek & Perbaikan Data (Disdukcapil)', title: 'Perbaikan Salah Ketik di Disdukcapil (Jika Ada)', note: 'Bawa dokumen salah + pembanding asli (Ijazah/Akta). Tanpa sidang jika sekadar salah ketik.', done: false, by: null },
-  { id: 'd-3', stage: '2. Pengantar RT / RW', title: 'Surat Pengantar Nikah dari RT & RW (Calon Suami)', note: 'Bawa fotokopi KTP & KK masing-masing.', done: false, by: null },
-  { id: 'd-4', stage: '2. Pengantar RT / RW', title: 'Surat Pengantar Nikah dari RT & RW (Calon Istri)', note: 'Bawa fotokopi KTP & KK masing-masing.', done: false, by: null },
-  { id: 'd-5', stage: '3. Kelurahan / Desa (N1–N4)', title: 'Formulir N1 (Pengantar Nikah dari Lurah/Kades)', note: 'Diurus di kelurahan sesuai domisili KTP masing-masing.', done: false, by: null },
-  { id: 'd-6', stage: '3. Kelurahan / Desa (N1–N4)', title: 'Formulir N2 & N4 (Permohonan & Persetujuan Mempelai)', note: 'Tersedia di kelurahan atau KUA.', done: false, by: null },
-  { id: 'd-7', stage: '3. Kelurahan / Desa (N1–N4)', title: 'Formulir N5 (Surat Izin Orang Tua jika usia < 21 th)', note: 'Opsional jika usia calon sudah 21 tahun ke atas.', done: false, by: null },
-  { id: 'd-8', stage: '3. Kelurahan / Desa (N1–N4)', title: 'Surat Keterangan Belum Menikah / Akta Cerai / N6', note: 'Sesuai status masing-masing (jejaka/perawan/duda/janda).', done: false, by: null },
-  { id: 'd-9', stage: '4. Puskesmas & ELSIMIL', title: 'Cek Kesehatan & Surat Sehat dari Puskesmas', note: 'Catin pria & wanita melakukan pemeriksaan kesehatan.', done: false, by: null },
-  { id: 'd-10', stage: '4. Puskesmas & ELSIMIL', title: 'Suntik Imunisasi TT (Calon Pengantin Wanita)', note: 'Simpan kartu imunisasi / bukti suntik TT.', done: false, by: null },
-  { id: 'd-11', stage: '4. Puskesmas & ELSIMIL', title: 'Skrining Aplikasi ELSIMIL (BKKBN)', note: 'Download & isi kuesioner kesehatan catin.', done: false, by: null },
-  { id: 'd-12', stage: '5. Kecamatan / KUA (Daftar Nikah)', title: 'Surat Rekomendasi / Numpang Nikah KUA Asal', note: 'Wajib jika akad dilakukan di luar kecamatan domisili KTP.', done: false, by: null },
-  { id: 'd-13', stage: '5. Kecamatan / KUA (Daftar Nikah)', title: 'Fotokopi KTP, KK, Akta Kelahiran & Ijazah Terakhir', note: 'Siapkan untuk kedua calon pengantin.', done: false, by: null },
-  { id: 'd-14', stage: '5. Kecamatan / KUA (Daftar Nikah)', title: 'Fotokopi KTP Wali Nikah & 2 Orang Saksi Nikah', note: 'Sertakan buku nikah orang tua catin wanita jika diminta.', done: false, by: null },
-  { id: 'd-15', stage: '5. Kecamatan / KUA (Daftar Nikah)', title: 'Pas Foto Latar Biru (2x3, 3x4, & 4x6)', note: 'Umumnya 2x3 (5 lbr), 3x4 (5 lbr), 4x6 (1-2 lbr) + softfile.', done: false, by: null },
-  { id: 'd-16', stage: '5. Kecamatan / KUA (Daftar Nikah)', title: 'Daftar Online di SIMKAH & Serahkan ke KUA', note: 'Maksimal 10 hari kerja sebelum akad. Biaya Rp0 di KUA / Rp600rb di luar KUA.', done: false, by: null }
+  { id: 'd-1', stage: '1. Cek & Perbaikan Data (Disdukcapil)', title: 'Cocokkan Nama & Tanggal Lahir (KTP, KK, Akta, Ijazah)', note: 'Pastikan semua ejaan sama persis sebelum daftar nikah.', doneMale: false, doneFemale: false, done: false, by: null },
+  { id: 'd-2', stage: '1. Cek & Perbaikan Data (Disdukcapil)', title: 'Perbaikan Salah Ketik di Disdukcapil (Jika Ada)', note: 'Bawa dokumen salah + pembanding asli (Ijazah/Akta). Tanpa sidang jika sekadar salah ketik.', doneMale: false, doneFemale: false, done: false, by: null },
+  { id: 'd-3', stage: '2. Pengantar RT / RW', title: 'Surat Pengantar Nikah dari RT & RW (Calon Suami)', note: 'Bawa fotokopi KTP & KK masing-masing.', doneMale: false, doneFemale: false, done: false, by: null },
+  { id: 'd-4', stage: '2. Pengantar RT / RW', title: 'Surat Pengantar Nikah dari RT & RW (Calon Istri)', note: 'Bawa fotokopi KTP & KK masing-masing.', doneMale: false, doneFemale: false, done: false, by: null },
+  { id: 'd-5', stage: '3. Kelurahan / Desa (N1–N4)', title: 'Formulir N1 (Pengantar Nikah dari Lurah/Kades)', note: 'Diurus di kelurahan sesuai domisili KTP masing-masing.', doneMale: false, doneFemale: false, done: false, by: null },
+  { id: 'd-6', stage: '3. Kelurahan / Desa (N1–N4)', title: 'Formulir N2 & N4 (Permohonan & Persetujuan Mempelai)', note: 'Tersedia di kelurahan atau KUA.', doneMale: false, doneFemale: false, done: false, by: null },
+  { id: 'd-7', stage: '3. Kelurahan / Desa (N1–N4)', title: 'Formulir N5 (Surat Izin Orang Tua jika usia < 21 th)', note: 'Opsional jika usia calon sudah 21 tahun ke atas.', doneMale: false, doneFemale: false, done: false, by: null },
+  { id: 'd-8', stage: '3. Kelurahan / Desa (N1–N4)', title: 'Surat Keterangan Belum Menikah / Akta Cerai / N6', note: 'Sesuai status masing-masing (jejaka/perawan/duda/janda).', doneMale: false, doneFemale: false, done: false, by: null },
+  { id: 'd-9', stage: '4. Puskesmas & ELSIMIL', title: 'Cek Kesehatan & Surat Sehat dari Puskesmas', note: 'Catin pria & wanita melakukan pemeriksaan kesehatan.', doneMale: false, doneFemale: false, done: false, by: null },
+  { id: 'd-10', stage: '4. Puskesmas & ELSIMIL', title: 'Suntik Imunisasi TT (Calon Pengantin Wanita)', note: 'Simpan kartu imunisasi / bukti suntik TT.', doneMale: false, doneFemale: false, done: false, by: null },
+  { id: 'd-11', stage: '4. Puskesmas & ELSIMIL', title: 'Skrining Aplikasi ELSIMIL (BKKBN)', note: 'Download & isi kuesioner kesehatan catin.', doneMale: false, doneFemale: false, done: false, by: null },
+  { id: 'd-12', stage: '5. Kecamatan / KUA (Daftar Nikah)', title: 'Surat Rekomendasi / Numpang Nikah KUA Asal', note: 'Wajib jika akad dilakukan di luar kecamatan domisili KTP.', doneMale: false, doneFemale: false, done: false, by: null },
+  { id: 'd-13', stage: '5. Kecamatan / KUA (Daftar Nikah)', title: 'Fotokopi KTP, KK, Akta Kelahiran & Ijazah Terakhir', note: 'Siapkan untuk kedua calon pengantin.', doneMale: false, doneFemale: false, done: false, by: null },
+  { id: 'd-14', stage: '5. Kecamatan / KUA (Daftar Nikah)', title: 'Fotokopi KTP Wali Nikah & 2 Orang Saksi Nikah', note: 'Sertakan buku nikah orang tua catin wanita jika diminta.', doneMale: false, doneFemale: false, done: false, by: null },
+  { id: 'd-15', stage: '5. Kecamatan / KUA (Daftar Nikah)', title: 'Pas Foto Latar Biru (2x3, 3x4, & 4x6)', note: 'Umumnya 2x3 (5 lbr), 3x4 (5 lbr), 4x6 (1-2 lbr) + softfile.', doneMale: false, doneFemale: false, done: false, by: null },
+  { id: 'd-16', stage: '5. Kecamatan / KUA (Daftar Nikah)', title: 'Daftar Online di SIMKAH & Serahkan ke KUA', note: 'Maksimal 10 hari kerja sebelum akad. Biaya Rp0 di KUA / Rp600rb di luar KUA.', doneMale: false, doneFemale: false, done: false, by: null }
 ];
 
 const DEFAULT_STATE = {
@@ -403,9 +403,18 @@ function renderNotifications() {
 function renderDocs() {
   const container = document.getElementById('docs-list-container');
   const docs = appState.docs || [];
-  const doneCount = docs.filter(d => d.done).length;
-  const pct = docs.length > 0 ? Math.round((doneCount / docs.length) * 100) : 0;
-  document.getElementById('docs-progress-text').textContent = `${doneCount} dari ${docs.length} berkas selesai`;
+
+  // Hitung total ceklis terpisah (Laki-laki + Perempuan)
+  const totalSlots = docs.length * 2;
+  let doneSlots = 0;
+  docs.forEach(d => {
+    const isMaleDone = d.doneMale !== undefined ? d.doneMale : Boolean(d.done);
+    const isFemaleDone = d.doneFemale !== undefined ? d.doneFemale : Boolean(d.done);
+    if (isMaleDone) doneSlots++;
+    if (isFemaleDone) doneSlots++;
+  });
+  const pct = totalSlots > 0 ? Math.round((doneSlots / totalSlots) * 100) : 0;
+  document.getElementById('docs-progress-text').textContent = `${doneSlots} dari ${totalSlots} ceklis selesai (Laki-laki & Perempuan)`;
   document.getElementById('docs-progress-pct').textContent = `${pct}%`;
   document.getElementById('docs-progress-bar').style.width = `${pct}%`;
 
@@ -413,34 +422,78 @@ function renderDocs() {
   docs.forEach(d => { (groups[d.stage] = groups[d.stage] || []).push(d); });
   container.innerHTML = Object.keys(groups).sort().map(stage => {
     const items = groups[stage];
-    const stageDone = items.filter(i => i.done).length;
+    const stageDone = items.filter(i => {
+      const m = i.doneMale !== undefined ? i.doneMale : Boolean(i.done);
+      const f = i.doneFemale !== undefined ? i.doneFemale : Boolean(i.done);
+      return m && f;
+    }).length;
     return `
       <div class="glass-card rounded-3xl p-4 shadow-card space-y-2.5">
         <div class="flex items-center justify-between pb-2 border-b border-stone-100">
           <h3 class="text-xs font-bold text-charcoal">${stage}</h3>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cream-dark text-stone-500">${stageDone}/${items.length}</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cream-dark text-stone-500">${stageDone}/${items.length} lengkap</span>
         </div>
         <div class="space-y-2">
-          ${items.map(item => `
-            <div class="flex items-start gap-3 p-2.5 rounded-2xl ${item.done ? 'bg-sage-light/40 border border-sage/20' : 'bg-red-50/50 border border-red-100'}">
-              <button type="button" onclick="toggleDoc('${item.id}')" class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${item.done ? 'bg-sage text-white' : 'bg-red-100 text-red-600'}"><i class="fa-solid ${item.done ? 'fa-check' : 'fa-xmark'} text-sm"></i></button>
-              <div class="flex-1 min-w-0 cursor-pointer" onclick="toggleDoc('${item.id}')">
-                <p class="text-xs font-semibold ${item.done ? 'text-sage line-through' : 'text-charcoal'}">${item.title}</p>
-                ${item.note ? `<p class="text-[11px] text-stone-500 mt-0.5">${item.note}</p>` : ''}
+          ${items.map(item => {
+            const isMaleDone = item.doneMale !== undefined ? item.doneMale : Boolean(item.done);
+            const isFemaleDone = item.doneFemale !== undefined ? item.doneFemale : Boolean(item.done);
+            const allDone = isMaleDone && isFemaleDone;
+
+            const maleCircleClass = isMaleDone
+              ? 'bg-sage text-white border border-sage shadow-sm'
+              : 'bg-[#FDEBED] text-[#D1495B] border border-[#D1495B]/45';
+            const femaleCircleClass = isFemaleDone
+              ? 'bg-sage text-white border border-sage shadow-sm'
+              : 'bg-[#FDEBED] text-[#D1495B] border border-[#D1495B]/45';
+
+            return `
+            <div class="flex items-center gap-3 p-2.5 rounded-2xl transition ${allDone ? 'bg-sage-light/40 border border-sage/25' : 'bg-cream/60 border border-stone-200/70'}">
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="toggleDocGender('${item.id}', 'male')" title="Status Laki-laki (Dimas): ${isMaleDone ? 'Sudah' : 'Belum'}" class="w-9 h-9 rounded-full flex items-center justify-center transition active:scale-90 ${maleCircleClass}">
+                  <i class="fa-solid fa-mars text-sm"></i>
+                </button>
+                <button type="button" onclick="toggleDocGender('${item.id}', 'female')" title="Status Perempuan (Laily): ${isFemaleDone ? 'Sudah' : 'Belum'}" class="w-9 h-9 rounded-full flex items-center justify-center transition active:scale-90 ${femaleCircleClass}">
+                  <i class="fa-solid fa-venus text-sm"></i>
+                </button>
               </div>
-              ${item.id.startsWith('d-custom-') ? `<button onclick="deleteDocItem('${item.id}')" class="w-7 h-7 text-stone-400 hover:text-red-500"><i class="fa-solid fa-trash text-[11px]"></i></button>` : ''}
-            </div>`).join('')}
+              <div class="flex-1 min-w-0">
+                <p class="text-xs font-semibold ${allDone ? 'text-sage line-through' : 'text-charcoal'}">${item.title}</p>
+                ${item.note ? `<p class="text-[11px] text-stone-500 mt-0.5">${item.note}</p>` : ''}
+                <div class="flex items-center gap-2 mt-1 text-[10px] font-semibold">
+                  <span class="${isMaleDone ? 'text-sage' : 'text-[#D1495B]'}"><i class="fa-solid fa-mars mr-0.5"></i>${isMaleDone ? 'Sudah' : 'Belum'}</span>
+                  <span class="text-stone-300">•</span>
+                  <span class="${isFemaleDone ? 'text-sage' : 'text-[#D1495B]'}"><i class="fa-solid fa-venus mr-0.5"></i>${isFemaleDone ? 'Sudah' : 'Belum'}</span>
+                </div>
+              </div>
+              ${item.id.startsWith('d-custom-') ? `<button onclick="deleteDocItem('${item.id}')" class="w-7 h-7 text-stone-400 hover:text-red-500 shrink-0"><i class="fa-solid fa-trash text-[11px]"></i></button>` : ''}
+            </div>`;
+          }).join('')}
         </div>
       </div>`;
   }).join('');
 }
 
-window.toggleDoc = (id) => {
+window.toggleDocGender = (id, gender) => {
   const item = (appState.docs || []).find(d => d.id === id);
   if (!item) return;
-  item.done = !item.done; item.by = currentUser || 'Pasangan';
-  pushNotification(`${item.done ? 'menyelesaikan' : 'membatalkan ceklis'} berkas "${item.title}"`, false);
-  persistState(); renderAll();
+
+  // Pastikan field lama 'done' dimigrasi dengan rapi jika belum ada doneMale/doneFemale
+  if (item.doneMale === undefined) item.doneMale = Boolean(item.done);
+  if (item.doneFemale === undefined) item.doneFemale = Boolean(item.done);
+
+  if (gender === 'male') {
+    item.doneMale = !item.doneMale;
+  } else {
+    item.doneFemale = !item.doneFemale;
+  }
+  item.done = Boolean(item.doneMale && item.doneFemale);
+  item.by = currentUser || 'Pasangan';
+
+  const labelGender = gender === 'male' ? 'Laki-laki (Dimas)' : 'Perempuan (Laily)';
+  const isNowDone = gender === 'male' ? item.doneMale : item.doneFemale;
+  pushNotification(`${isNowDone ? 'menyelesaikan' : 'membatalkan ceklis'} berkas "${item.title}" untuk ${labelGender}`, false);
+  persistState();
+  renderAll();
 };
 
 window.deleteDocItem = (id) => {
@@ -484,6 +537,7 @@ function enterApp(userName) {
         notifications: Array.isArray(remote.notifications) ? remote.notifications : appState.notifications,
       };
       saveLocalState();
+      startCountdown();
       renderAll();
     },
     onInitialEmpty: () => saveToCloud(appState)
@@ -521,7 +575,7 @@ document.getElementById('doc-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const title = document.getElementById('doc-title-input').value.trim();
   if (!title) return;
-  appState.docs.push({ id: 'd-custom-' + Date.now(), stage: document.getElementById('doc-stage-input').value, title, note: document.getElementById('doc-note-input').value.trim(), done: false, by: null });
+  appState.docs.push({ id: 'd-custom-' + Date.now(), stage: document.getElementById('doc-stage-input').value, title, note: document.getElementById('doc-note-input').value.trim(), doneMale: false, doneFemale: false, done: false, by: null });
   pushNotification(`menambahkan syarat berkas "${title}"`, false);
   persistState(); renderAll(); docModal.classList.add('hidden'); showToast('Berkas baru ditambahkan!');
 });
