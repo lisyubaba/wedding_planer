@@ -21,6 +21,9 @@
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+
   <script>
     tailwind.config = {
       theme: {
@@ -53,73 +56,6 @@
       }
     }
   </script>
-
-  <style>
-    html, body {
-      max-width: 100%;
-      overflow-x: clip;
-      overflow-y: auto;
-      font-size: 16px;
-      -webkit-text-size-adjust: 100%;
-      -webkit-overflow-scrolling: touch;
-      touch-action: pan-y;
-    }
-    body {
-      background-color: #F5F7F1;
-      color: #242B22;
-      -webkit-tap-highlight-color: transparent;
-      min-height: 100dvh;
-    }
-    .safe-bottom {
-      padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
-    }
-    .safe-top {
-      padding-top: max(0.75rem, env(safe-area-inset-top));
-    }
-    .ig-bottom-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      min-height: 68px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-top: 1px solid rgba(45, 42, 38, 0.1);
-      box-shadow: 0 -4px 20px rgba(45, 42, 38, 0.06);
-    }
-    .touch-target {
-      min-height: 44px;
-      min-width: 44px;
-    }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(106, 141, 94, 0.22);
-    }
-    .gradient-hero {
-      background: linear-gradient(135deg, #4E6B44 0%, #6A8D5E 55%, #8FAF72 100%);
-    }
-    .gradient-hero {
-      background: linear-gradient(135deg, #B76E79 0%, #C87D6B 55%, #C5A059 100%);
-    }
-    .hide-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .hide-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    .fade-in {
-      animation: fadeIn 0.25s ease-out forwards;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  </style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
 
@@ -133,75 +69,45 @@
     <div class="w-full max-w-md glass-card rounded-3xl p-7 shadow-soft fade-in">
       <!-- Brand Logo -->
       <div class="text-center mb-7">
-        <div class="w-16 h-16 mx-auto rounded-2xl gradient-hero flex items-center justify-center text-white text-2xl shadow-lg mb-4">
+        <div class="w-16 h-16 mx-auto rounded-2xl gradient-hero flex items-center justify-center text-[#FFB3C6] text-2xl shadow-lg mb-4">
           <i class="fa-solid fa-heart"></i>
         </div>
         <h1 class="font-serif text-3xl font-bold text-charcoal tracking-tight">Dimas & Laily</h1>
         <p class="text-sm text-stone-500 mt-1">WeddingPlan • Persiapan Pernikahan Kita</p>
       </div>
 
-      <!-- Mode Tabs -->
-      <div class="flex bg-cream-dark p-1 rounded-2xl mb-5">
-        <button id="tab-login-btn" class="flex-1 py-2.5 text-sm font-semibold rounded-xl bg-white text-rosegold shadow-sm transition">
-          Masuk
-        </button>
-        <button id="tab-register-btn" class="flex-1 py-2.5 text-sm font-semibold rounded-xl text-stone-500 hover:text-charcoal transition">
-          Daftar Baru
-        </button>
-      </div>
-
-      <!-- Login / Register Form -->
-      <form id="auth-form" class="space-y-4">
-        <div id="auth-name-field" class="hidden">
-          <label class="block text-xs font-semibold text-stone-600 mb-1.5 ml-1">Nama Panggilan (Muncul di Riwayat)</label>
-          <div class="relative">
-            <i class="fa-solid fa-user absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
-            <input type="text" id="auth-display-name" placeholder="Contoh: Dimas atau Laily" class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-stone-200 focus:border-rosegold focus:ring-2 focus:ring-rosegold/20 outline-none text-sm transition" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-stone-600 mb-1.5 ml-1">Username atau Email</label>
-          <div class="relative">
-            <i class="fa-solid fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
-            <input type="text" id="auth-email" required placeholder="dimas / laily@wedding.id" class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-stone-200 focus:border-rosegold focus:ring-2 focus:ring-rosegold/20 outline-none text-sm transition" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-stone-600 mb-1.5 ml-1">Password</label>
-          <div class="relative">
-            <i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
-            <input type="password" id="auth-password" required placeholder="Minimal 6 karakter" class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-stone-200 focus:border-rosegold focus:ring-2 focus:ring-rosegold/20 outline-none text-sm transition" />
-          </div>
-        </div>
-
-        <button type="submit" id="auth-submit-btn" class="w-full py-3.5 rounded-2xl gradient-hero text-white font-semibold text-sm shadow-lg shadow-rosegold/25 hover:opacity-95 active:scale-[0.99] transition">
-          Masuk ke WeddingPlan
-        </button>
-      </form>
-
-      <!-- Divider -->
-      <div class="flex items-center gap-3 my-5">
-        <div class="h-px bg-stone-200 flex-1"></div>
-        <span class="text-[11px] font-medium text-stone-400 uppercase tracking-wider">Akses Cepat Pasangan</span>
-        <div class="h-px bg-stone-200 flex-1"></div>
+      <!-- Quick Access Title -->
+      <div class="text-center mb-5">
+        <p class="text-xs font-semibold text-stone-500 uppercase tracking-wider">Pilih Akun untuk Masuk</p>
       </div>
 
       <!-- Quick Access Buttons -->
-      <div class="grid grid-cols-2 gap-3">
-        <button id="quick-dimas-btn" type="button" class="py-3 px-4 rounded-2xl bg-white border border-rosegold/25 hover:border-rosegold text-charcoal text-xs font-semibold flex items-center justify-center gap-2 shadow-sm transition active:scale-[0.98]">
-          <span class="w-6 h-6 rounded-full bg-rosegold/15 text-rosegold flex items-center justify-center text-[11px]">D</span>
-          Masuk sbg Dimas
+      <div class="flex flex-col gap-3">
+        <button id="quick-dimas-btn" type="button" class="w-full py-4 px-5 rounded-2xl bg-white border-2 border-rosegold/30 hover:border-rosegold hover:bg-rosegold/5 text-charcoal text-base font-semibold flex items-center justify-between shadow-sm transition active:scale-[0.98]">
+          <div class="flex items-center gap-3.5">
+            <span class="w-10 h-10 rounded-full bg-rosegold/15 text-rosegold flex items-center justify-center text-base font-bold">D</span>
+            <div class="text-left">
+              <div class="leading-tight">Masuk sebagai Dimas</div>
+              <div class="text-[11px] font-normal text-stone-400">Akses penuh persiapan pernikahan</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-rosegold/70 text-sm"></i>
         </button>
-        <button id="quick-laily-btn" type="button" class="py-3 px-4 rounded-2xl bg-white border border-sage/30 hover:border-sage text-charcoal text-xs font-semibold flex items-center justify-center gap-2 shadow-sm transition active:scale-[0.98]">
-          <span class="w-6 h-6 rounded-full bg-sage-light text-sage flex items-center justify-center text-[11px]">L</span>
-          Masuk sbg Laily
+
+        <button id="quick-laily-btn" type="button" class="w-full py-4 px-5 rounded-2xl bg-white border-2 border-sage/30 hover:border-sage hover:bg-sage/5 text-charcoal text-base font-semibold flex items-center justify-between shadow-sm transition active:scale-[0.98]">
+          <div class="flex items-center gap-3.5">
+            <span class="w-10 h-10 rounded-full bg-sage-light text-sage flex items-center justify-center text-base font-bold">L</span>
+            <div class="text-left">
+              <div class="leading-tight">Masuk sebagai Laily</div>
+              <div class="text-[11px] font-normal text-stone-400">Akses penuh persiapan pernikahan</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-sage/70 text-sm"></i>
         </button>
       </div>
 
-      <p class="text-[11px] text-center text-stone-400 mt-5">
-        <i class="fa-solid fa-wifi mr-1"></i> Mendukung mode Offline & Sinkronisasi Real-time antar HP.
+      <p class="text-[11px] text-center text-stone-400 mt-6">
+        <i class="fa-solid fa-wifi mr-1"></i> Terhubung dengan Cloud Sync Real-time (Firebase) & mode Offline.
       </p>
     </div>
   </div>
@@ -211,7 +117,7 @@
   <!-- ========================= -->
   <div id="main-app" class="hidden flex-col min-h-dvh pb-28">
 
-    <!-- Header Sticky (Gaya Instagram Top Bar) -->
+    <!-- Header Sticky -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80 px-4 pb-3 safe-top shadow-xs">
       <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
@@ -232,18 +138,19 @@
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
-          <!-- Install PWA Button (muncul jika browser mendukung) -->
+          <button id="dark-mode-toggle" type="button" class="w-11 h-11 rounded-xl bg-cream-dark text-charcoal flex items-center justify-center hover:bg-rosegold/15 hover:text-rosegold transition" title="Mode Gelap / Terang">
+            <i id="dark-mode-icon" class="fa-solid fa-moon text-base"></i>
+          </button>
+
           <button id="install-pwa-btn" class="hidden touch-target px-3 rounded-xl bg-gold/15 text-gold text-sm font-semibold hover:bg-gold/25 transition flex items-center justify-center" title="Install Aplikasi">
             <i class="fa-solid fa-download"></i>
           </button>
 
-          <!-- Tombol Notifikasi -->
           <button id="open-notif-btn" class="relative w-11 h-11 rounded-xl bg-cream-dark text-charcoal flex items-center justify-center hover:bg-rosegold/15 hover:text-rosegold transition">
             <i class="fa-regular fa-bell text-xl"></i>
             <span id="notif-badge" class="hidden absolute -top-1 -right-1 min-w-[20px] h-[20px] px-1 rounded-full bg-alertred text-white text-[11px] font-bold flex items-center justify-center shadow ring-2 ring-white">0</span>
           </button>
 
-          <!-- Tombol Logout -->
           <button id="logout-btn" class="w-11 h-11 rounded-xl bg-cream-dark text-stone-600 flex items-center justify-center hover:bg-red-50 hover:text-red-500 transition" title="Keluar">
             <i class="fa-solid fa-right-from-bracket text-base"></i>
           </button>
@@ -256,8 +163,6 @@
 
       <!-- TAB 1: DASHBOARD -->
       <section id="view-dashboard" class="space-y-5 fade-in">
-
-        <!-- Banner Peringatan Tagihan Jatuh Tempo (Muncul Otomatis) -->
         <div id="due-alert-banner" class="hidden rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-[#D1495B] to-[#E87A90] text-white shadow-soft">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-3">
@@ -275,7 +180,6 @@
           </div>
         </div>
 
-        <!-- Banner Peringatan Vendor Waiting List Menjelang Hari H (Muncul Otomatis) -->
         <div id="wl-alert-banner" class="hidden rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-[#E87A90] to-[#F497A9] text-white shadow-soft">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-3">
@@ -293,7 +197,6 @@
           </div>
         </div>
 
-        <!-- Hero Card: Hitung Mundur Hari H -->
         <div class="rounded-3xl gradient-hero p-5 text-white shadow-soft relative overflow-hidden">
           <div class="flex items-center justify-between gap-2 mb-4">
             <div>
@@ -324,7 +227,6 @@
           </div>
         </div>
 
-        <!-- Card Saldo Tabungan Saat Ini -->
         <div class="glass-card rounded-3xl p-5 shadow-card">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -343,7 +245,6 @@
           </div>
         </div>
 
-        <!-- Ringkasan Tagihan Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="glass-card rounded-2xl p-4 shadow-card border-l-4 border-l-sage">
             <div class="flex items-center justify-between text-xs text-stone-500 font-medium">
@@ -373,9 +274,7 @@
           </div>
         </div>
 
-        <!-- Progress Bars: Kesiapan & Pembayaran -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- Kesiapan Vendor -->
           <div class="glass-card rounded-3xl p-5 shadow-card">
             <div class="flex items-center justify-between mb-3">
               <div>
@@ -393,7 +292,6 @@
             </div>
           </div>
 
-          <!-- Progress Pembayaran -->
           <div class="glass-card rounded-3xl p-5 shadow-card">
             <div class="flex items-center justify-between mb-3">
               <div>
@@ -412,15 +310,12 @@
           </div>
         </div>
 
-        <!-- Aktivitas Terakhir Pasangan -->
         <div class="glass-card rounded-3xl p-5 shadow-card">
           <div class="flex items-center justify-between mb-3">
             <h3 class="text-sm font-bold text-charcoal">Aktivitas Terbaru</h3>
             <button id="see-all-notif-btn" class="text-xs font-semibold text-rosegold hover:underline">Lihat Semua</button>
           </div>
-          <div id="recent-activity-list" class="space-y-2.5">
-            <!-- Diisi via JS -->
-          </div>
+          <div id="recent-activity-list" class="space-y-2.5"></div>
         </div>
       </section>
 
@@ -436,7 +331,6 @@
           </button>
         </div>
 
-        <!-- Search & Filter Bar -->
         <div class="glass-card rounded-2xl p-3 shadow-card space-y-2.5">
           <div class="relative">
             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
@@ -470,13 +364,10 @@
           </div>
         </div>
 
-        <!-- Vendor Cards List -->
-        <div id="vendor-list-container" class="space-y-3">
-          <!-- Diisi via JS -->
-        </div>
+        <div id="vendor-list-container" class="space-y-3"></div>
       </section>
 
-      <!-- TAB 3: BERKAS PERNIKAHAN (ISLAM - INDONESIA) -->
+      <!-- TAB 3: BERKAS PERNIKAHAN -->
       <section id="view-docs" class="hidden space-y-4 fade-in">
         <div class="flex items-center justify-between gap-2">
           <div>
@@ -488,7 +379,6 @@
           </button>
         </div>
 
-        <!-- Progress Berkas -->
         <div class="glass-card rounded-3xl p-4 shadow-card">
           <div class="flex items-center justify-between mb-2">
             <div>
@@ -502,7 +392,6 @@
           </div>
         </div>
 
-        <!-- Info Singkat Alur -->
         <div class="rounded-2xl p-3.5 bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start gap-2.5">
           <i class="fa-solid fa-circle-info text-amber-600 mt-0.5 shrink-0"></i>
           <div>
@@ -510,10 +399,7 @@
           </div>
         </div>
 
-        <!-- Daftar Checklist Berkas (Dikelompokkan per Tahap) -->
-        <div id="docs-list-container" class="space-y-4">
-          <!-- Diisi via JS -->
-        </div>
+        <div id="docs-list-container" class="space-y-4"></div>
       </section>
 
       <!-- TAB 4: PENGATURAN & BACKUP -->
@@ -524,6 +410,16 @@
         </div>
 
         <div class="glass-card rounded-3xl p-5 shadow-card space-y-4">
+          <div class="flex items-center justify-between gap-3 pb-4 border-b border-stone-100">
+            <div>
+              <h3 class="text-sm font-bold text-charcoal">Tampilan Mode Gelap (Dark Mode)</h3>
+              <p class="text-xs text-stone-500">Ubah tema menjadi nuansa Dark Matcha agar nyaman di mata saat malam hari.</p>
+            </div>
+            <button id="settings-dark-mode-btn" type="button" class="px-3.5 py-2 rounded-xl bg-cream-dark text-charcoal text-xs font-semibold hover:bg-rosegold hover:text-white transition shrink-0">
+              Aktifkan
+            </button>
+          </div>
+
           <div class="flex items-center justify-between gap-3 pb-4 border-b border-stone-100">
             <div>
               <h3 class="text-sm font-bold text-charcoal">Notifikasi HP Pasangan</h3>
@@ -537,9 +433,9 @@
           <div class="flex items-center justify-between gap-3 pb-4 border-b border-stone-100">
             <div>
               <h3 class="text-sm font-bold text-charcoal">Status Sinkronisasi</h3>
-              <p id="sync-status-desc" class="text-xs text-stone-500">Mode penyimpanan lokal aktif & siap offline.</p>
+              <p id="sync-status-desc" class="text-xs text-stone-500">Menghubungkan ke Firebase Cloud (dimas-laily)...</p>
             </div>
-            <span id="sync-mode-pill" class="px-3 py-1 rounded-full bg-cream-dark text-stone-600 text-[11px] font-semibold shrink-0">Local / Offline</span>
+            <span id="sync-mode-pill" class="px-3 py-1 rounded-full bg-cream-dark text-stone-600 text-[11px] font-semibold shrink-0">Menghubungkan...</span>
           </div>
 
           <div class="space-y-2.5">
@@ -555,15 +451,11 @@
           </div>
 
           <div class="pt-4 border-t border-stone-100">
-            <h3 class="text-sm font-bold text-charcoal mb-1.5">Download & Install di HP (Android / iPhone)</h3>
-            <p class="text-xs text-stone-500 mb-3">Simpan file aplikasi ini ke HP Anda atau tambahkan ke layar utama agar terasa seperti aplikasi asli dan bisa dibuka tanpa internet.</p>
-            <button id="download-app-html-btn" class="w-full py-3 px-4 mb-3 rounded-2xl gradient-hero text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-md shadow-rosegold/20 active:scale-[0.99] transition">
-              <i class="fa-solid fa-mobile-screen-button text-sm"></i> Download File Aplikasi (.html)
-            </button>
+            <h3 class="text-sm font-bold text-charcoal mb-1.5">Install di HP (Android / iPhone)</h3>
+            <p class="text-xs text-stone-500 mb-3">Tambahkan aplikasi ini ke layar utama HP agar terasa seperti aplikasi asli.</p>
             <ul class="text-xs text-stone-500 space-y-1.5 list-disc pl-4">
               <li><strong>Android (Chrome):</strong> Ketuk ikon titik tiga di kanan atas, lalu pilih <em>"Tambahkan ke layar utama"</em> / <em>"Install App"</em>.</li>
               <li><strong>iPhone (Safari):</strong> Ketuk ikon <em>Share</em> (kotak dengan panah ke atas), lalu pilih <em>"Add to Home Screen"</em>.</li>
-              <li><strong>Via File Unduhan:</strong> Setelah file <code>WeddingPlan-Dimas-Laily.html</code> terunduh, buka file tersebut menggunakan Chrome atau Safari di HP Anda.</li>
             </ul>
           </div>
         </div>
@@ -571,7 +463,7 @@
 
     </main>
 
-    <!-- Bottom Navigation Bar (FIXED Gaya Instagram: Tidak Bergerak) -->
+    <!-- Bottom Navigation Bar -->
     <nav class="ig-bottom-bar safe-bottom" aria-label="Navigasi Utama">
       <div class="max-w-md mx-auto grid grid-cols-4 h-full px-1 pt-2">
         <button data-tab="dashboard" class="nav-tab flex flex-col items-center justify-center gap-1 py-1.5 rounded-2xl text-rosegold font-bold transition active:scale-95">
@@ -612,11 +504,7 @@
     </nav>
   </div>
 
-  <!-- ========================= -->
-  <!-- MODALS                    -->
-  <!-- ========================= -->
-
-  <!-- Modal Tambah / Edit Vendor -->
+  <!-- MODALS -->
   <div id="vendor-modal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto shadow-2xl fade-in">
       <div class="flex items-center justify-between mb-4">
@@ -628,7 +516,6 @@
 
       <form id="vendor-form" class="space-y-3.5">
         <input type="hidden" id="vendor-id" />
-
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-stone-600 mb-1">Kategori / Jenis Vendor *</label>
@@ -661,7 +548,6 @@
           </div>
         </div>
 
-        <!-- Auto Sisa Kurang Bayar -->
         <div class="p-3 rounded-xl bg-cream-dark/70 flex items-center justify-between text-xs">
           <span class="font-semibold text-stone-600">Sisa Kurang Bayar (Otomatis):</span>
           <span id="vendor-remaining-preview" class="font-bold text-rosegold text-sm">Rp 0</span>
@@ -688,7 +574,6 @@
         <div>
           <label class="block text-xs font-semibold text-stone-600 mb-1">Tenggat Waktu Pelunasan (Deadline)</label>
           <input type="date" id="vendor-due-date" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/60 border border-stone-200 text-sm outline-none focus:border-rosegold" />
-          <p class="text-[10px] text-stone-400 mt-1 ml-1">Sistem akan otomatis memberi notifikasi jika sisa bayar mendekati / melewati tanggal ini.</p>
         </div>
 
         <div>
@@ -704,7 +589,6 @@
     </div>
   </div>
 
-  <!-- Modal Saldo -->
   <div id="balance-modal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl fade-in">
       <h3 id="balance-modal-title" class="font-serif text-lg font-bold text-charcoal mb-3">Update Saldo Tabungan</h3>
@@ -722,7 +606,6 @@
     </div>
   </div>
 
-  <!-- Modal Atur Tanggal Hari H -->
   <div id="date-modal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl fade-in">
       <h3 class="font-serif text-lg font-bold text-charcoal mb-3">Atur Tanggal Hari H</h3>
@@ -739,7 +622,6 @@
     </div>
   </div>
 
-  <!-- Drawer / Modal Notifikasi -->
   <div id="notif-modal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[80vh] flex flex-col shadow-2xl fade-in">
       <div class="flex items-center justify-between mb-3 pb-3 border-b border-stone-100">
@@ -751,13 +633,10 @@
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-      <div id="notif-list-container" class="overflow-y-auto space-y-2.5 flex-1 pr-1">
-        <!-- Diisi via JS -->
-      </div>
+      <div id="notif-list-container" class="overflow-y-auto space-y-2.5 flex-1 pr-1"></div>
     </div>
   </div>
 
-  <!-- Modal Tambah Berkas Kustom -->
   <div id="doc-modal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl fade-in">
       <h3 class="font-serif text-lg font-bold text-charcoal mb-3">Tambah Berkas Baru</h3>
@@ -788,1261 +667,7 @@
     </div>
   </div>
 
-  <!-- ========================= -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    // --- Daftarkan Manifest PWA Dinamis (Blob URL agar aman dalam 1 file) ---
-    function registerDynamicPWA() {
-      try {
-        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#6A8D5E"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="96" fill="#F5F7F1">💍</text></svg>`;
-        const iconUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(iconSvg)}`;
-        const manifest = {
-          name: 'WeddingPlan Dimas & Laily',
-          short_name: 'WeddingPlan',
-          description: 'Aplikasi Persiapan Pernikahan Offline & Online',
-          start_url: '.',
-          display: 'standalone',
-          background_color: '#F5F7F1',
-          theme_color: '#6A8D5E',
-          icons: [
-            { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-          ]
-        };
-        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-        const manifestUrl = URL.createObjectURL(manifestBlob);
-        const link = document.createElement('link');
-        link.rel = 'manifest';
-        link.href = manifestUrl;
-        document.head.appendChild(link);
-      } catch (e) {
-        console.warn('Manifest PWA dinamis dilewati:', e);
-      }
-
-      // Service Worker offline ringan (aktif jika di-host di HTTPS atau localhost)
-      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        const swCode = `
-          const CACHE_NAME = 'weddingplan-cache-v1';
-          self.addEventListener('install', (e) => {
-            self.skipWaiting();
-          });
-          self.addEventListener('activate', (e) => {
-            e.waitUntil(self.clients.claim());
-          });
-          self.addEventListener('fetch', (e) => {
-            if (e.request.method !== 'GET') return;
-            e.respondWith(
-              fetch(e.request).catch(() => caches.match(e.request))
-            );
-          });
-        `;
-        try {
-          const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          const swUrl = URL.createObjectURL(swBlob);
-          navigator.serviceWorker.register(swUrl).catch(() => {});
-        } catch {}
-      }
-    }
-    registerDynamicPWA();
-
-    // --- Data Awal (Contoh Realistis dengan Variasi Deadline) ---
-    const STORAGE_KEY = 'weddingplan_dimas_laily_v1';
-    const DUE_NOTIF_FLAG_KEY = 'weddingplan_due_notif_date_v1';
-
-    // Helper tanggal relatif terhadap hari ini agar contoh deadline selalu relevan
-    function getRelativeDateISO(offsetDays) {
-      const d = new Date();
-      d.setHours(0, 0, 0, 0);
-      d.setDate(d.getDate() + offsetDays);
-      const yyyy = d.getFullYear();
-      const mm = String(d.getMonth() + 1).padStart(2, '0');
-      const dd = String(d.getDate()).padStart(2, '0');
-      return `${yyyy}-${mm}-${dd}`;
-    }
-
-    const DEFAULT_VENDORS = [
-      {
-        id: 'v-dekor-1',
-        category: 'Dekorasi',
-        name: 'Kembang Roso Decor',
-        price: 18000000,
-        dp: 6000000,
-        paymentStatus: 'Sudah DP',
-        processStatus: 'Sudah Dapat',
-        dueDate: getRelativeDateISO(-3), // Lewat deadline 3 hari
-        notes: 'Pelaminan modern krem & sage, akad + resepsi. WA: 0812-3456-7890',
-        updatedBy: 'Laily',
-        updatedAt: '2026-12-20T10:15:00.000Z'
-      },
-      {
-        id: 'v-foto-1',
-        category: 'Dokumentasi',
-        name: 'Lensa Cerita Studio',
-        price: 9500000,
-        dp: 9500000,
-        paymentStatus: 'Lunas',
-        processStatus: 'Sudah Dapat',
-        dueDate: getRelativeDateISO(-10),
-        notes: 'Include album kolase, video cinematic 3 menit & drone.',
-        updatedBy: 'Dimas',
-        updatedAt: '2026-12-22T14:30:00.000Z'
-      },
-      {
-        id: 'v-mua-1',
-        category: 'MUA / Rias',
-        name: 'Nadia MakeUp Artist',
-        price: 12000000,
-        dp: 3000000,
-        paymentStatus: 'Sudah DP',
-        processStatus: 'Sudah Dapat',
-        dueDate: getRelativeDateISO(2), // Jatuh tempo 2 hari lagi
-        notes: 'Include rias pengantin + 2 pasang orang tua & busana.',
-        updatedBy: 'Laily',
-        updatedAt: '2026-12-24T09:00:00.000Z'
-      },
-      {
-        id: 'v-catering-1',
-        category: 'Catering',
-        name: 'Rasa Nusantara Catering',
-        price: 35000000,
-        dp: 0,
-        paymentStatus: 'Belum Dibayar',
-        processStatus: 'Waiting List',
-        dueDate: getRelativeDateISO(25), // Masih jauh (> 7 hari)
-        notes: 'Estimasi 500 porsi, jadwal test food minggu depan.',
-        updatedBy: 'Dimas',
-        updatedAt: '2026-12-25T16:45:00.000Z'
-      }
-    ];
-
-    const DEFAULT_DOCS = [
-      // Tahap 1: Cek & Perbaikan Data (Disdukcapil)
-      { id: 'd-1', stage: '1. Cek & Perbaikan Data (Disdukcapil)', title: 'Cocokkan Nama & Tanggal Lahir (KTP, KK, Akta, Ijazah)', note: 'Pastikan semua ejaan sama persis sebelum daftar nikah.', done: false, by: null },
-      { id: 'd-2', stage: '1. Cek & Perbaikan Data (Disdukcapil)', title: 'Perbaikan Salah Ketik di Disdukcapil (Jika Ada)', note: 'Bawa dokumen salah + pembanding asli (Ijazah/Akta). Tanpa sidang jika sekadar salah ketik.', done: false, by: null },
-      // Tahap 2: RT / RW
-      { id: 'd-3', stage: '2. Pengantar RT / RW', title: 'Surat Pengantar Nikah dari RT & RW (Calon Suami)', note: 'Bawa fotokopi KTP & KK masing-masing.', done: false, by: null },
-      { id: 'd-4', stage: '2. Pengantar RT / RW', title: 'Surat Pengantar Nikah dari RT & RW (Calon Istri)', note: 'Bawa fotokopi KTP & KK masing-masing.', done: false, by: null },
-      // Tahap 3: Kelurahan / Desa
-      { id: 'd-5', stage: '3. Kelurahan / Desa (N1–N4)', title: 'Formulir N1 (Pengantar Nikah dari Lurah/Kades)', note: 'Diurus di kelurahan sesuai domisili KTP masing-masing.', done: false, by: null },
-      { id: 'd-6', stage: '3. Kelurahan / Desa (N1–N4)', title: 'Formulir N2 & N4 (Permohonan & Persetujuan Mempelai)', note: 'Tersedia di kelurahan atau KUA.', done: false, by: null },
-      { id: 'd-7', stage: '3. Kelurahan / Desa (N1–N4)', title: 'Formulir N5 (Surat Izin Orang Tua jika usia < 21 th)', note: 'Opsional jika usia calon sudah 21 tahun ke atas.', done: false, by: null },
-      { id: 'd-8', stage: '3. Kelurahan / Desa (N1–N4)', title: 'Surat Keterangan Belum Menikah / Akta Cerai / N6', note: 'Sesuai status masing-masing (jejaka/perawan/duda/janda).', done: false, by: null },
-      // Tahap 4: Puskesmas & ELSIMIL
-      { id: 'd-9', stage: '4. Puskesmas & ELSIMIL', title: 'Cek Kesehatan & Surat Sehat dari Puskesmas', note: 'Catin pria & wanita melakukan pemeriksaan kesehatan.', done: false, by: null },
-      { id: 'd-10', stage: '4. Puskesmas & ELSIMIL', title: 'Suntik Imunisasi TT (Calon Pengantin Wanita)', note: 'Simpan kartu imunisasi / bukti suntik TT.', done: false, by: null },
-      { id: 'd-11', stage: '4. Puskesmas & ELSIMIL', title: 'Skrining Aplikasi ELSIMIL (BKKBN)', note: 'Download & isi kuesioner kesehatan catin.', done: false, by: null },
-      // Tahap 5: Kecamatan / KUA
-      { id: 'd-12', stage: '5. Kecamatan / KUA (Daftar Nikah)', title: 'Surat Rekomendasi / Numpang Nikah KUA Asal', note: 'Wajib jika akad dilakukan di luar kecamatan domisili KTP.', done: false, by: null },
-      { id: 'd-13', stage: '5. Kecamatan / KUA (Daftar Nikah)', title: 'Fotokopi KTP, KK, Akta Kelahiran & Ijazah Terakhir', note: 'Siapkan untuk kedua calon pengantin.', done: false, by: null },
-      { id: 'd-14', stage: '5. Kecamatan / KUA (Daftar Nikah)', title: 'Fotokopi KTP Wali Nikah & 2 Orang Saksi Nikah', note: 'Sertakan buku nikah orang tua catin wanita jika diminta.', done: false, by: null },
-      { id: 'd-15', stage: '5. Kecamatan / KUA (Daftar Nikah)', title: 'Pas Foto Latar Biru (2x3, 3x4, & 4x6)', note: 'Umumnya 2x3 (5 lbr), 3x4 (5 lbr), 4x6 (1-2 lbr) + softfile.', done: false, by: null },
-      { id: 'd-16', stage: '5. Kecamatan / KUA (Daftar Nikah)', title: 'Daftar Online di SIMKAH & Serahkan ke KUA', note: 'Maksimal 10 hari kerja sebelum akad. Biaya Rp0 di KUA / Rp600rb di luar KUA.', done: false, by: null }
-    ];
-
-    const DEFAULT_STATE = {
-      weddingDate: '2027-12-20',
-      balance: 28500000,
-      vendors: DEFAULT_VENDORS,
-      docs: DEFAULT_DOCS,
-      notifications: [
-        {
-          id: 'n-1',
-          type: 'activity',
-          message: 'Menambahkan vendor Catering "Rasa Nusantara Catering" (Waiting List)',
-          by: 'Dimas',
-          time: '2026-12-25T16:45:00.000Z'
-        }
-      ],
-      unreadNotif: 0
-    };
-
-    // --- State Global Aplikasi ---
-    let appState = loadLocalState();
-    let currentUser = localStorage.getItem('wp_current_user') || null;
-    let isRegisterMode = false;
-    let countdownInterval = null;
-    let db = null;
-    let useCloud = false;
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'weddingplan-dimas-laily';
-
-    function loadLocalState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            ...DEFAULT_STATE,
-            ...parsed,
-            vendors: Array.isArray(parsed.vendors) ? parsed.vendors : DEFAULT_VENDORS,
-            docs: Array.isArray(parsed.docs) && parsed.docs.length > 0 ? parsed.docs : DEFAULT_DOCS,
-            notifications: Array.isArray(parsed.notifications) ? parsed.notifications : DEFAULT_STATE.notifications
-          };
-        }
-      } catch (e) {
-        console.warn('Gagal membaca localStorage:', e);
-      }
-      return JSON.parse(JSON.stringify(DEFAULT_STATE));
-    }
-
-    function saveLocalState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {
-        console.warn('Gagal menyimpan localStorage:', e);
-      }
-    }
-
-    function formatRupiah(num) {
-      return 'Rp ' + (Number(num) || 0).toLocaleString('id-ID');
-    }
-
-    function formatDateIndo(dateStr) {
-      if (!dateStr) return '-';
-      const d = new Date(dateStr + 'T00:00:00');
-      if (isNaN(d.getTime())) return dateStr;
-      return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-    }
-
-    function timeAgo(iso) {
-      if (!iso) return '';
-      const diffSec = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
-      if (diffSec < 60) return 'Baru saja';
-      const min = Math.floor(diffSec / 60);
-      if (min < 60) return `${min} mnt lalu`;
-      const hr = Math.floor(min / 60);
-      if (hr < 24) return `${hr} jam lalu`;
-      const day = Math.floor(hr / 24);
-      return `${day} hari lalu`;
-    }
-
-    function showToast(msg, type = 'success') {
-      const container = document.getElementById('toast-container');
-      if (!container) return;
-      const el = document.createElement('div');
-      const bg = type === 'error' ? 'bg-red-600' : type === 'info' ? 'bg-charcoal' : 'bg-sage';
-      el.className = `${bg} text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2 pointer-events-auto fade-in`;
-      el.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : type === 'info' ? 'fa-circle-info' : 'fa-circle-check'}"></i><span>${msg}</span>`;
-      container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transition = 'opacity 0.25s ease';
-        setTimeout(() => el.remove(), 250);
-      }, 3000);
-    }
-
-    // --- Helper Deteksi Status Deadline Vendor (H-14, H-7, H-0, Terlambat) ---
-    function getVendorDueInfo(v) {
-      const price = Number(v.price) || 0;
-      const dp = v.paymentStatus === 'Lunas' ? price : (Number(v.dp) || 0);
-      const remaining = Math.max(0, price - dp);
-
-      if (remaining <= 0 || v.paymentStatus === 'Lunas') {
-        return { status: 'PAID', daysDiff: null, remaining: 0, isUrgent: false };
-      }
-      if (!v.dueDate) {
-        return { status: 'NO_DATE', daysDiff: null, remaining, isUrgent: false };
-      }
-
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const due = new Date(v.dueDate + 'T00:00:00');
-      const diffMs = due.getTime() - today.getTime();
-      const daysDiff = Math.round(diffMs / (1000 * 60 * 60 * 24));
-
-      if (daysDiff < 0) {
-        return { status: 'OVERDUE', daysDiff, remaining, isUrgent: true };
-      }
-      if (daysDiff === 0) {
-        return { status: 'DUE_TODAY', daysDiff: 0, remaining, isUrgent: true };
-      }
-      if (daysDiff <= 7) {
-        return { status: 'DUE_7', daysDiff, remaining, isUrgent: true };
-      }
-      if (daysDiff <= 14) {
-        return { status: 'DUE_14', daysDiff, remaining, isUrgent: true };
-      }
-      return { status: 'SAFE', daysDiff, remaining, isUrgent: false };
-    }
-
-    // --- Helper Deteksi Pengingat Waiting List Berdasarkan Sisa Hari Menuju Hari H ---
-    function getDaysUntilWedding() {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const wedding = new Date(appState.weddingDate + 'T00:00:00');
-      return Math.round((wedding.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
-    }
-
-    function getWaitingListInfo(v) {
-      if (v.processStatus !== 'Waiting List') {
-        return { status: 'DECIDED', daysToWedding: null, isUrgent: false };
-      }
-      const daysToWedding = getDaysUntilWedding();
-      if (daysToWedding >= 0 && daysToWedding <= 14) {
-        return { status: 'WL_14', daysToWedding, isUrgent: true };
-      }
-      if (daysToWedding > 14 && daysToWedding <= 30) {
-        return { status: 'WL_30', daysToWedding, isUrgent: true };
-      }
-      if (daysToWedding > 30 && daysToWedding <= 60) {
-        return { status: 'WL_60', daysToWedding, isUrgent: true };
-      }
-      return { status: 'WL_SAFE', daysToWedding, isUrgent: false };
-    }
-
-    // --- Pemindaian Otomatis Tagihan Pelunasan & Vendor Waiting List ---
-    function checkDueBillsAndNotify() {
-      const todayKey = getRelativeDateISO(0);
-      let addedToBell = false;
-
-      // 1. Cek Pelunasan Tagihan (H-14, H-7, Hari Ini, Terlambat)
-      const urgentVendors = (appState.vendors || [])
-        .map(v => ({ vendor: v, due: getVendorDueInfo(v) }))
-        .filter(item => item.due.isUrgent);
-
-      const banner = document.getElementById('due-alert-banner');
-      if (urgentVendors.length === 0) {
-        banner.classList.add('hidden');
-      } else {
-        const totalUrgentRemaining = urgentVendors.reduce((acc, item) => acc + item.due.remaining, 0);
-        const overdueCount = urgentVendors.filter(item => item.due.status === 'OVERDUE').length;
-        const todayCount = urgentVendors.filter(item => item.due.status === 'DUE_TODAY').length;
-        const h7Count = urgentVendors.filter(item => item.due.status === 'DUE_7').length;
-        const h14Count = urgentVendors.filter(item => item.due.status === 'DUE_14').length;
-
-        banner.classList.remove('hidden');
-        const titleEl = document.getElementById('due-alert-title');
-        const descEl = document.getElementById('due-alert-desc');
-
-        if (overdueCount > 0) {
-          titleEl.textContent = `${urgentVendors.length} Tagihan Perlu Dibayar (${overdueCount} Terlambat!)`;
-        } else if (todayCount > 0) {
-          titleEl.textContent = `${urgentVendors.length} Tagihan Jatuh Tempo Hari Ini!`;
-        } else if (h7Count > 0) {
-          titleEl.textContent = `${urgentVendors.length} Tagihan Pelunasan H-7 (1 Minggu Lagi)`;
-        } else {
-          titleEl.textContent = `${urgentVendors.length} Tagihan Pelunasan H-14 (2 Minggu Lagi)`;
-        }
-        descEl.textContent = `Total sisa kurang bayar: ${formatRupiah(totalUrgentRemaining)}.`;
-
-        urgentVendors.forEach(({ vendor, due }) => {
-          const notifId = `due-${vendor.id}-${due.status}-${todayKey}`;
-          const exists = (appState.notifications || []).some(n => n.id === notifId);
-          if (!exists) {
-            let label = '';
-            if (due.status === 'OVERDUE') {
-              label = `TERLAMBAT ${Math.abs(due.daysDiff)} hari!`;
-            } else if (due.status === 'DUE_TODAY') {
-              label = `Jatuh tempo HARI INI!`;
-            } else if (due.status === 'DUE_7') {
-              label = `H-7 Pelunasan (1 minggu lagi jatuh tempo).`;
-            } else {
-              label = `H-14 Pelunasan (2 minggu lagi jatuh tempo).`;
-            }
-
-            appState.notifications.unshift({
-              id: notifId,
-              type: 'due',
-              status: due.status,
-              message: `Tagihan "${vendor.name}" (${vendor.category}) sisa ${formatRupiah(due.remaining)} — ${label}`,
-              by: 'Pengingat Pelunasan',
-              time: new Date().toISOString()
-            });
-            appState.unreadNotif = (appState.unreadNotif || 0) + 1;
-            addedToBell = true;
-          }
-        });
-      }
-
-      // 2. Cek Vendor Waiting List (H-2 Bulan, H-1 Bulan, H-2 Minggu Hari H)
-      const urgentWaiting = (appState.vendors || [])
-        .map(v => ({ vendor: v, wl: getWaitingListInfo(v) }))
-        .filter(item => item.wl.isUrgent);
-
-      const wlBanner = document.getElementById('wl-alert-banner');
-      if (urgentWaiting.length === 0) {
-        wlBanner.classList.add('hidden');
-      } else {
-        wlBanner.classList.remove('hidden');
-        const wlTitle = document.getElementById('wl-alert-title');
-        const wlDesc = document.getElementById('wl-alert-desc');
-        const daysLeft = urgentWaiting[0].wl.daysToWedding;
-        const wlStatus = urgentWaiting[0].wl.status;
-
-        if (wlStatus === 'WL_14') {
-          wlTitle.textContent = `H-2 Minggu Hari H: ${urgentWaiting.length} Vendor Belum Dipilih!`;
-        } else if (wlStatus === 'WL_30') {
-          wlTitle.textContent = `H-1 Bulan Hari H: ${urgentWaiting.length} Vendor Waiting List`;
-        } else {
-          wlTitle.textContent = `H-2 Bulan Hari H: ${urgentWaiting.length} Vendor Waiting List`;
-        }
-        wlDesc.textContent = `Tersisa ${daysLeft} hari menuju Hari H. Segera tentukan vendor agar jadwal tetap aman.`;
-
-        urgentWaiting.forEach(({ vendor, wl }) => {
-          const notifId = `wl-${vendor.id}-${wl.status}-${todayKey}`;
-          const exists = (appState.notifications || []).some(n => n.id === notifId);
-          if (!exists) {
-            let msg = '';
-            if (wl.status === 'WL_14') {
-              msg = `H-2 Minggu Hari H: Vendor ${vendor.category} ("${vendor.name}") belum dipilih!`;
-            } else if (wl.status === 'WL_30') {
-              msg = `H-1 Bulan Hari H: Segera pastikan vendor ${vendor.category} ("${vendor.name}")`;
-            } else {
-              msg = `H-2 Bulan Hari H: Segera pilih vendor ${vendor.category} ("${vendor.name}")`;
-            }
-
-            appState.notifications.unshift({
-              id: notifId,
-              type: 'waiting',
-              status: wl.status,
-              message: msg,
-              by: 'Pengingat Waiting List',
-              time: new Date().toISOString()
-            });
-            appState.unreadNotif = (appState.unreadNotif || 0) + 1;
-            addedToBell = true;
-          }
-        });
-      }
-
-      if (addedToBell) {
-        if (appState.notifications.length > 50) {
-          appState.notifications = appState.notifications.slice(0, 50);
-        }
-        saveLocalState();
-      }
-
-      // 3. Picu Web Notification sekali sehari per jenis pengingat (anti-spam)
-      if ('Notification' in window && Notification.permission === 'granted') {
-        const lastFlag = localStorage.getItem(DUE_NOTIF_FLAG_KEY);
-        if (lastFlag !== todayKey && (urgentVendors.length > 0 || urgentWaiting.length > 0)) {
-          localStorage.setItem(DUE_NOTIF_FLAG_KEY, todayKey);
-          const parts = [];
-          if (urgentVendors.length > 0) parts.push(`${urgentVendors.length} tagihan pelunasan`);
-          if (urgentWaiting.length > 0) parts.push(`${urgentWaiting.length} vendor waiting list`);
-          try {
-            new Notification('Pengingat WeddingPlan', {
-              body: `Ada ${parts.join(' dan ')} yang perlu segera ditindaklanjuti. Cek aplikasi!`
-            });
-          } catch {}
-        }
-      }
-    }
-
-    function pushNotification(message, triggerBrowser = true) {
-      const newNotif = {
-        id: 'n-' + Date.now(),
-        type: 'activity',
-        message,
-        by: currentUser || 'Pasangan',
-        time: new Date().toISOString()
-      };
-      appState.notifications.unshift(newNotif);
-      if (appState.notifications.length > 30) appState.notifications.pop();
-      appState.unreadNotif = (appState.unreadNotif || 0) + 1;
-
-      if (triggerBrowser && 'Notification' in window && Notification.permission === 'granted') {
-        try {
-          new Notification('WeddingPlan Dimas & Laily', {
-            body: `${newNotif.by}: ${newNotif.message}`,
-          });
-        } catch {}
-      }
-    }
-
-    // --- Inisialisasi Firebase (jika config tersedia di environment) ---
-    async function initCloudSync() {
-      if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
-      try {
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        db = getFirestore(app);
-
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-
-        useCloud = true;
-        document.getElementById('sync-mode-pill').textContent = 'Cloud Real-time';
-        document.getElementById('sync-mode-pill').className = 'px-3 py-1 rounded-full bg-sage-light text-sage text-[11px] font-semibold shrink-0';
-        document.getElementById('sync-status-desc').textContent = 'Terhubung ke sinkronisasi cloud antar HP pasangan.';
-
-        const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'wedding_state', 'main');
-        onSnapshot(settingsRef, (snap) => {
-          if (snap.exists()) {
-            const remote = snap.data();
-            appState = {
-              ...appState,
-              weddingDate: remote.weddingDate || appState.weddingDate,
-              balance: typeof remote.balance === 'number' ? remote.balance : appState.balance,
-              vendors: Array.isArray(remote.vendors) ? remote.vendors : appState.vendors,
-              docs: Array.isArray(remote.docs) ? remote.docs : appState.docs,
-              notifications: Array.isArray(remote.notifications) ? remote.notifications : appState.notifications,
-            };
-            saveLocalState();
-            renderAll();
-          }
-        }, (err) => console.warn('Cloud sync error:', err));
-      } catch (e) {
-        console.warn('Berjalan dalam mode offline/lokal:', e);
-      }
-    }
-
-    async function persistState() {
-      saveLocalState();
-      if (useCloud && db) {
-        try {
-          const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'wedding_state', 'main');
-          await setDoc(settingsRef, {
-            weddingDate: appState.weddingDate,
-            balance: appState.balance,
-            vendors: appState.vendors,
-            docs: appState.docs,
-            notifications: appState.notifications,
-            updatedAt: new Date().toISOString()
-          });
-        } catch (e) {
-          console.warn('Gagal kirim ke cloud, tersimpan offline:', e);
-        }
-      }
-    }
-
-    // --- Status Online / Offline ---
-    function updateOnlineStatus() {
-      const badge = document.getElementById('online-badge');
-      if (navigator.onLine) {
-        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-sage"></span> Online`;
-        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sage-light text-sage';
-      } else {
-        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Offline`;
-        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-700';
-      }
-    }
-    window.addEventListener('online', () => { updateOnlineStatus(); showToast('Kembali online! Data siap disinkronkan.', 'info'); });
-    window.addEventListener('offline', () => { updateOnlineStatus(); showToast('Mode Offline aktif. Data tetap aman tersimpan di HP.', 'info'); });
-
-    // --- PWA Install Prompt ---
-    let deferredPrompt = null;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      document.getElementById('install-pwa-btn').classList.remove('hidden');
-    });
-    document.getElementById('install-pwa-btn').addEventListener('click', async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === 'accepted') showToast('Aplikasi berhasil di-install!');
-      deferredPrompt = null;
-      document.getElementById('install-pwa-btn').classList.add('hidden');
-    });
-
-    // --- Countdown Hari H ---
-    function startCountdown() {
-      if (countdownInterval) clearInterval(countdownInterval);
-      const tick = () => {
-        const target = new Date(appState.weddingDate + 'T08:00:00').getTime();
-        const now = Date.now();
-        const diff = Math.max(0, target - now);
-
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const minutes = Math.floor((diff / (1000 * 60)) % 60);
-        const seconds = Math.floor((diff / 1000) % 60);
-
-        document.getElementById('cd-days').textContent = days;
-        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-        document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
-        document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
-      };
-      document.getElementById('wedding-date-display').textContent = formatDateIndo(appState.weddingDate);
-      tick();
-      countdownInterval = setInterval(tick, 1000);
-    }
-
-    // --- Render Dashboard ---
-    function renderDashboard() {
-      const vendors = appState.vendors || [];
-      let totalBudget = 0;
-      let totalPaid = 0;
-      let totalLunas = 0;
-      let countLunas = 0;
-      let totalDp = 0;
-      let countDp = 0;
-      let totalRemaining = 0;
-      let countReady = 0;
-
-      vendors.forEach(v => {
-        const price = Number(v.price) || 0;
-        const dp = v.paymentStatus === 'Lunas' ? price : (Number(v.dp) || 0);
-        const rem = Math.max(0, price - dp);
-
-        totalBudget += price;
-        totalPaid += dp;
-        totalRemaining += rem;
-
-        if (v.paymentStatus === 'Lunas') {
-          totalLunas += price;
-          countLunas++;
-        } else if (v.paymentStatus === 'Sudah DP') {
-          totalDp += dp;
-          countDp++;
-        }
-
-        if (v.processStatus === 'Sudah Dapat') countReady++;
-      });
-
-      // Saldo
-      document.getElementById('current-balance-display').textContent = formatRupiah(appState.balance);
-      const coverPct = totalRemaining > 0 ? Math.min(100, Math.round((appState.balance / totalRemaining) * 100)) : 100;
-      document.getElementById('balance-hint').textContent = totalRemaining > 0
-        ? `Mencukupi ${coverPct}% dari sisa kurang bayar saat ini.`
-        : 'Semua tagihan sudah lunas!';
-
-      // Tagihan Summary
-      document.getElementById('sum-paid-full').textContent = formatRupiah(totalLunas);
-      document.getElementById('count-paid-full').textContent = `${countLunas} vendor lunas`;
-      document.getElementById('sum-dp').textContent = formatRupiah(totalDp);
-      document.getElementById('count-dp').textContent = `${countDp} vendor sudah DP`;
-      document.getElementById('sum-remaining').textContent = formatRupiah(totalRemaining);
-      document.getElementById('sum-total-budget').textContent = `Total: ${formatRupiah(totalBudget)}`;
-
-      // Progress Kesiapan
-      const readyPct = vendors.length > 0 ? Math.round((countReady / vendors.length) * 100) : 0;
-      const pendingCount = vendors.length - countReady;
-      document.getElementById('pct-readiness-label').textContent = `${readyPct}%`;
-      document.getElementById('bar-readiness-done').style.width = `${readyPct}%`;
-      document.getElementById('text-readiness-done').textContent = `${readyPct}% Selesai (${countReady} vendor)`;
-      document.getElementById('text-readiness-pending').textContent = `${100 - readyPct}% Belum (${pendingCount})`;
-
-      // Progress Pembayaran
-      const payPct = totalBudget > 0 ? Math.round((totalPaid / totalBudget) * 100) : 0;
-      document.getElementById('pct-payment-label').textContent = `${payPct}%`;
-      document.getElementById('bar-payment-done').style.width = `${payPct}%`;
-      document.getElementById('text-payment-done').textContent = `${payPct}% Terbayar`;
-      document.getElementById('text-payment-pending').textContent = `${100 - payPct}% Belum`;
-
-      // Recent Activity
-      const recentEl = document.getElementById('recent-activity-list');
-      const items = (appState.notifications || []).slice(0, 3);
-      if (items.length === 0) {
-        recentEl.innerHTML = `<p class="text-xs text-stone-400 text-center py-3">Belum ada aktivitas terbaru.</p>`;
-      } else {
-        recentEl.innerHTML = items.map(n => `
-          <div class="flex items-start gap-3 p-2.5 rounded-2xl bg-cream/60">
-            <div class="w-7 h-7 rounded-full bg-rosegold/15 text-rosegold flex items-center justify-center text-[11px] font-bold shrink-0">
-              ${(n.by || 'P')[0].toUpperCase()}
-            </div>
-            <div class="flex-1 min-w-0">
-              <p class="text-xs text-charcoal leading-snug"><span class="font-semibold">${n.by}</span> ${n.message}</p>
-              <span class="text-[10px] text-stone-400">${timeAgo(n.time)}</span>
-            </div>
-          </div>
-        `).join('');
-      }
-
-      // Badge Notif
-      const badge = document.getElementById('notif-badge');
-      if (appState.unreadNotif > 0) {
-        badge.textContent = appState.unreadNotif > 9 ? '9+' : appState.unreadNotif;
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
-    }
-
-    // --- Render Vendor List ---
-    function renderVendors() {
-      const container = document.getElementById('vendor-list-container');
-      const q = document.getElementById('search-vendor-input').value.trim().toLowerCase();
-      const cat = document.getElementById('filter-category').value;
-      const proc = document.getElementById('filter-process').value;
-      const pay = document.getElementById('filter-payment').value;
-
-      const filtered = (appState.vendors || []).filter(v => {
-        const matchQ = !q || v.name.toLowerCase().includes(q) || v.category.toLowerCase().includes(q);
-        const matchCat = cat === 'ALL' || v.category === cat;
-        const matchProc = proc === 'ALL' || v.processStatus === proc;
-        let matchPay = pay === 'ALL' || v.paymentStatus === pay;
-        if (pay === 'DUE_SOON') {
-          matchPay = getVendorDueInfo(v).isUrgent;
-        }
-        return matchQ && matchCat && matchProc && matchPay;
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="glass-card rounded-3xl p-8 text-center">
-            <div class="w-12 h-12 mx-auto rounded-2xl bg-cream-dark text-stone-400 flex items-center justify-center mb-3">
-              <i class="fa-solid fa-store-slash text-lg"></i>
-            </div>
-            <p class="text-sm font-semibold text-charcoal">Tidak ada vendor ditemukan</p>
-            <p class="text-xs text-stone-400 mt-1">Coba ubah filter atau tambah vendor baru.</p>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = filtered.map(v => {
-        const price = Number(v.price) || 0;
-        const dp = v.paymentStatus === 'Lunas' ? price : (Number(v.dp) || 0);
-        const remaining = Math.max(0, price - dp);
-        const dueInfo = getVendorDueInfo(v);
-        const wlInfo = getWaitingListInfo(v);
-
-        let dueBadgeHtml = '';
-        if (dueInfo.status === 'PAID') {
-          dueBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-sage-light text-sage text-[10px] font-bold"><i class="fa-solid fa-check mr-1"></i>Lunas</span>`;
-        } else if (dueInfo.status === 'OVERDUE') {
-          dueBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-[#D1495B] text-white text-[10px] font-bold animate-pulse"><i class="fa-solid fa-circle-exclamation mr-1"></i>TERLAMBAT ${Math.abs(dueInfo.daysDiff)} Hari</span>`;
-        } else if (dueInfo.status === 'DUE_TODAY') {
-          dueBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-[#E05263] text-white text-[10px] font-bold"><i class="fa-solid fa-clock mr-1"></i>Jatuh Tempo HARI INI</span>`;
-        } else if (dueInfo.status === 'DUE_7') {
-          dueBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-[#FDF0F3] text-[#D1495B] border border-[#E87A90]/40 text-[10px] font-bold"><i class="fa-solid fa-hourglass-half mr-1"></i>H-7 Pelunasan</span>`;
-        } else if (dueInfo.status === 'DUE_14') {
-          dueBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-[#FDF0F3] text-[#C05269] border border-[#E87A90]/30 text-[10px] font-bold"><i class="fa-solid fa-bell mr-1"></i>H-14 Pelunasan</span>`;
-        } else if (dueInfo.status === 'SAFE' && v.dueDate) {
-          dueBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-cream-dark text-stone-500 text-[10px] font-medium"><i class="fa-regular fa-calendar mr-1"></i>Deadline: ${formatDateIndo(v.dueDate)}</span>`;
-        }
-
-        let wlBadgeHtml = '';
-        if (wlInfo.status === 'WL_14') {
-          wlBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-[#D1495B] text-white text-[10px] font-bold animate-pulse"><i class="fa-solid fa-triangle-exclamation mr-1"></i>H-2 Minggu Hari H</span>`;
-        } else if (wlInfo.status === 'WL_30') {
-          wlBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-[#FDF0F3] text-[#D1495B] border border-[#E87A90]/40 text-[10px] font-bold"><i class="fa-solid fa-clock mr-1"></i>H-1 Bulan Hari H</span>`;
-        } else if (wlInfo.status === 'WL_60') {
-          wlBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-[#FDF0F3] text-[#E87A90] border border-[#E87A90]/30 text-[10px] font-bold"><i class="fa-regular fa-clock mr-1"></i>H-2 Bulan Hari H</span>`;
-        }
-
-        const payBadgeClass = v.paymentStatus === 'Lunas'
-          ? 'bg-sage-light text-sage'
-          : v.paymentStatus === 'Sudah DP'
-            ? 'bg-gold-light/50 text-amber-800'
-            : 'bg-[#FDEBED] text-[#D1495B]';
-
-        const procBadgeClass = v.processStatus === 'Sudah Dapat'
-          ? 'bg-rosegold/10 text-rosegold'
-          : 'bg-stone-200/70 text-stone-600';
-
-        return `
-          <div class="glass-card rounded-3xl p-4 shadow-card hover:shadow-soft transition ${dueInfo.status === 'OVERDUE' ? 'border border-[#D1495B]/50' : dueInfo.status === 'DUE_TODAY' ? 'border border-[#E87A90]/60' : wlInfo.status === 'WL_14' ? 'border border-[#E87A90]/60' : ''}">
-            <div class="flex items-start justify-between gap-2 mb-2.5">
-              <div>
-                <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                  <span class="px-2 py-0.5 rounded-lg bg-cream-dark text-stone-600 text-[10px] font-semibold">${v.category}</span>
-                  <span class="px-2 py-0.5 rounded-lg ${procBadgeClass} text-[10px] font-semibold">${v.processStatus}</span>
-                  <span class="px-2 py-0.5 rounded-lg ${payBadgeClass} text-[10px] font-semibold">${v.paymentStatus}</span>
-                  ${dueBadgeHtml}
-                  ${wlBadgeHtml}
-                </div>
-                <h3 class="font-bold text-charcoal text-base leading-snug">${v.name}</h3>
-              </div>
-              <div class="flex items-center gap-1 shrink-0">
-                <button onclick="editVendor('${v.id}')" class="w-8 h-8 rounded-xl bg-cream-dark text-stone-600 hover:text-rosegold flex items-center justify-center transition" title="Edit">
-                  <i class="fa-solid fa-pen text-xs"></i>
-                </button>
-                <button onclick="deleteVendor('${v.id}')" class="w-8 h-8 rounded-xl bg-cream-dark text-stone-600 hover:text-red-500 flex items-center justify-center transition" title="Hapus">
-                  <i class="fa-solid fa-trash text-xs"></i>
-                </button>
-              </div>
-            </div>
-            <div class="grid grid-cols-3 gap-1.5 sm:gap-2 bg-cream/60 rounded-2xl p-2 sm:p-2.5 text-center my-2.5">
-              <div class="min-w-0">
-                <div class="text-[9px] sm:text-[10px] text-stone-400">Harga Total</div>
-                <div class="text-[11px] sm:text-xs font-bold text-charcoal break-words">${formatRupiah(price)}</div>
-              </div>
-              <div class="min-w-0">
-                <div class="text-[9px] sm:text-[10px] text-stone-400">DP Dibayar</div>
-                <div class="text-[11px] sm:text-xs font-bold text-sage break-words">${formatRupiah(dp)}</div>
-              </div>
-              <div class="min-w-0">
-                <div class="text-[9px] sm:text-[10px] text-stone-400">Kurang Bayar</div>
-                <div class="text-[11px] sm:text-xs font-bold ${remaining > 0 ? 'text-[#D1495B]' : 'text-sage'} break-words">${formatRupiah(remaining)}</div>
-              </div>
-            </div>
-            ${v.notes ? `<p class="text-[11px] text-stone-500 bg-cream/40 rounded-xl px-3 py-2 mb-2.5 leading-snug"><i class="fa-regular fa-note-sticky mr-1.5 text-stone-400"></i>${v.notes}</p>` : ''}
-            <div class="flex items-center justify-between text-[10px] text-stone-400 pt-2 border-t border-stone-100">
-              <span><i class="fa-regular fa-user mr-1"></i>Diinput oleh: <strong class="text-stone-600">${v.updatedBy || 'Pasangan'}</strong></span>
-              <span>${timeAgo(v.updatedAt)}</span>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // --- Render Daftar Notifikasi ---
-    function renderNotifications() {
-      const container = document.getElementById('notif-list-container');
-      if (!container) return;
-      const items = appState.notifications || [];
-      if (items.length === 0) {
-        container.innerHTML = `<p class="text-xs text-stone-400 text-center py-6">Belum ada notifikasi.</p>`;
-        return;
-      }
-      container.innerHTML = items.map(n => {
-        const isDue = n.type === 'due';
-        const isWaiting = n.type === 'waiting';
-        const iconBg = isDue
-          ? 'bg-[#FDEBED] text-[#D1495B]'
-          : isWaiting
-            ? 'bg-[#FDF0F3] text-[#E87A90]'
-            : 'bg-rosegold/15 text-rosegold';
-        const iconClass = isDue
-          ? 'fa-solid fa-bell-concierge'
-          : isWaiting
-            ? 'fa-solid fa-hourglass-half'
-            : 'fa-regular fa-user';
-        return `
-          <div class="flex items-start gap-3 p-3 rounded-2xl ${isDue ? 'bg-[#FDEBED]/80 border border-[#D1495B]/20' : isWaiting ? 'bg-[#FDF0F3]/80 border border-[#E87A90]/25' : 'bg-cream/60'}">
-            <div class="w-8 h-8 rounded-full ${iconBg} flex items-center justify-center text-xs shrink-0">
-              <i class="${iconClass}"></i>
-            </div>
-            <div class="flex-1 min-w-0">
-              <p class="text-xs text-charcoal leading-snug"><span class="font-semibold">${n.by || 'Pasangan'}</span> ${n.message}</p>
-              <span class="text-[10px] text-stone-400 mt-0.5 block">${timeAgo(n.time)}</span>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // --- Render Checklist Berkas Nikah ---
-    function renderDocs() {
-      const container = document.getElementById('docs-list-container');
-      if (!container) return;
-      const docs = appState.docs || [];
-      const doneCount = docs.filter(d => d.done).length;
-      const pct = docs.length > 0 ? Math.round((doneCount / docs.length) * 100) : 0;
-
-      const textEl = document.getElementById('docs-progress-text');
-      const pctEl = document.getElementById('docs-progress-pct');
-      const barEl = document.getElementById('docs-progress-bar');
-      if (textEl) textEl.textContent = `${doneCount} dari ${docs.length} berkas selesai (${docs.length - doneCount} belum)`;
-      if (pctEl) pctEl.textContent = `${pct}%`;
-      if (barEl) barEl.style.width = `${pct}%`;
-
-      const groups = {};
-      docs.forEach(d => {
-        if (!groups[d.stage]) groups[d.stage] = [];
-        groups[d.stage].push(d);
-      });
-
-      const stages = Object.keys(groups).sort();
-      if (stages.length === 0) {
-        container.innerHTML = `<p class="text-xs text-stone-400 text-center py-6">Belum ada daftar berkas.</p>`;
-        return;
-      }
-
-      container.innerHTML = stages.map(stage => {
-        const items = groups[stage];
-        const stageDone = items.filter(i => i.done).length;
-        return `
-          <div class="glass-card rounded-3xl p-4 shadow-card space-y-2.5">
-            <div class="flex items-center justify-between gap-2 pb-2 border-b border-stone-100">
-              <h3 class="text-xs font-bold text-charcoal leading-snug">${stage}</h3>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${stageDone === items.length ? 'bg-sage-light text-sage' : 'bg-cream-dark text-stone-500'} shrink-0">
-                ${stageDone}/${items.length}
-              </span>
-            </div>
-            <div class="space-y-2">
-              ${items.map(item => `
-                <div class="flex items-start gap-3 p-2.5 rounded-2xl transition ${item.done ? 'bg-sage-light/40 border border-sage/20' : 'bg-red-50/50 border border-red-100'}">
-                  <button type="button" onclick="toggleDoc('${item.id}')" class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition active:scale-90 ${item.done ? 'bg-sage text-white shadow-sm' : 'bg-red-100 text-red-600 border border-red-200'}" title="${item.done ? 'Sudah selesai (klik untuk batalkan)' : 'Belum selesai (klik untuk ceklis)'}">
-                    <i class="fa-solid ${item.done ? 'fa-check' : 'fa-xmark'} text-sm"></i>
-                  </button>
-                  <div class="flex-1 min-w-0 cursor-pointer" onclick="toggleDoc('${item.id}')">
-                    <p class="text-xs font-semibold leading-snug ${item.done ? 'text-sage line-through' : 'text-charcoal'}">${item.title}</p>
-                    ${item.note ? `<p class="text-[11px] text-stone-500 mt-0.5 leading-snug">${item.note}</p>` : ''}
-                    <div class="flex items-center gap-2 mt-1 text-[10px]">
-                      <span class="font-bold ${item.done ? 'text-sage' : 'text-red-500'}">${item.done ? 'Sudah Siap' : 'Belum'}</span>
-                      ${item.by ? `<span class="text-stone-400">• oleh ${item.by}</span>` : ''}
-                    </div>
-                  </div>
-                  ${item.id.startsWith('d-custom-') ? `
-                    <button type="button" onclick="deleteDocItem('${item.id}')" class="w-7 h-7 rounded-lg text-stone-400 hover:text-red-500 flex items-center justify-center shrink-0" title="Hapus">
-                      <i class="fa-solid fa-trash text-[11px]"></i>
-                    </button>
-                  ` : ''}
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    window.toggleDoc = function(id) {
-      const idx = (appState.docs || []).findIndex(d => d.id === id);
-      if (idx === -1) return;
-      const item = appState.docs[idx];
-      item.done = !item.done;
-      item.by = currentUser || 'Pasangan';
-      pushNotification(`${item.done ? 'menyelesaikan' : 'membatalkan ceklis'} berkas "${item.title}"`, false);
-      persistState();
-      renderAll();
-    };
-
-    window.deleteDocItem = function(id) {
-      appState.docs = (appState.docs || []).filter(d => d.id !== id);
-      persistState();
-      renderAll();
-      showToast('Berkas tambahan dihapus.');
-    };
-
-    function renderAll() {
-      document.getElementById('header-user-name').textContent = currentUser || 'Pasangan';
-      checkDueBillsAndNotify();
-      renderDashboard();
-      renderVendors();
-      renderDocs();
-      renderNotifications();
-    }
-
-    // --- Auth Flow ---
-    function enterApp(userName) {
-      currentUser = userName;
-      localStorage.setItem('wp_current_user', currentUser);
-      document.getElementById('auth-screen').classList.add('hidden');
-      document.getElementById('main-app').classList.remove('hidden');
-      document.getElementById('main-app').classList.add('flex');
-      updateOnlineStatus();
-      startCountdown();
-      renderAll();
-      initCloudSync();
-      showToast(`Selamat datang, ${currentUser}!`);
-    }
-
-    document.getElementById('tab-login-btn').addEventListener('click', () => {
-      isRegisterMode = false;
-      document.getElementById('auth-name-field').classList.add('hidden');
-      document.getElementById('auth-submit-btn').textContent = 'Masuk ke WeddingPlan';
-      document.getElementById('tab-login-btn').className = 'flex-1 py-2.5 text-sm font-semibold rounded-xl bg-white text-rosegold shadow-sm transition';
-      document.getElementById('tab-register-btn').className = 'flex-1 py-2.5 text-sm font-semibold rounded-xl text-stone-500 hover:text-charcoal transition';
-    });
-
-    document.getElementById('tab-register-btn').addEventListener('click', () => {
-      isRegisterMode = true;
-      document.getElementById('auth-name-field').classList.remove('hidden');
-      document.getElementById('auth-submit-btn').textContent = 'Daftar & Masuk';
-      document.getElementById('tab-register-btn').className = 'flex-1 py-2.5 text-sm font-semibold rounded-xl bg-white text-rosegold shadow-sm transition';
-      document.getElementById('tab-login-btn').className = 'flex-1 py-2.5 text-sm font-semibold rounded-xl text-stone-500 hover:text-charcoal transition';
-    });
-
-    document.getElementById('auth-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const email = document.getElementById('auth-email').value.trim();
-      const customName = document.getElementById('auth-display-name').value.trim();
-      const derivedName = isRegisterMode && customName
-        ? customName
-        : email.split('@')[0].replace(/^\w/, c => c.toUpperCase());
-      enterApp(derivedName || 'Pasangan');
-    });
-
-    document.getElementById('quick-dimas-btn').addEventListener('click', () => enterApp('Dimas'));
-    document.getElementById('quick-laily-btn').addEventListener('click', () => enterApp('Laily'));
-
-    document.getElementById('logout-btn').addEventListener('click', () => {
-      localStorage.removeItem('wp_current_user');
-      currentUser = null;
-      document.getElementById('main-app').classList.add('hidden');
-      document.getElementById('main-app').classList.remove('flex');
-      document.getElementById('auth-screen').classList.remove('hidden');
-    });
-
-    // --- Tab Navigation ---
-    document.querySelectorAll('.nav-tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        ['dashboard', 'vendors', 'docs', 'settings'].forEach(t => {
-          document.getElementById(`view-${t}`).classList.toggle('hidden', t !== target);
-        });
-        document.querySelectorAll('.nav-tab').forEach(b => {
-          const isActive = b.dataset.tab === target;
-          b.classList.toggle('text-rosegold', isActive);
-          b.classList.toggle('font-bold', isActive);
-          b.classList.toggle('text-stone-400', !isActive);
-          b.classList.toggle('font-medium', !isActive);
-        });
-      });
-    });
-
-    // --- Modal Tambah Berkas ---
-    const docModal = document.getElementById('doc-modal');
-    document.getElementById('open-add-doc-btn').addEventListener('click', () => {
-      document.getElementById('doc-form').reset();
-      docModal.classList.remove('hidden');
-    });
-    document.getElementById('close-doc-modal').addEventListener('click', () => docModal.classList.add('hidden'));
-    document.getElementById('doc-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const stage = document.getElementById('doc-stage-input').value;
-      const title = document.getElementById('doc-title-input').value.trim();
-      const note = document.getElementById('doc-note-input').value.trim();
-      if (!title) return;
-      appState.docs.push({
-        id: 'd-custom-' + Date.now(),
-        stage, title, note, done: false, by: null
-      });
-      pushNotification(`menambahkan syarat berkas "${title}"`, false);
-      persistState();
-      renderAll();
-      docModal.classList.add('hidden');
-      showToast('Berkas baru ditambahkan!');
-    });
-
-    // --- Tombol Pintas dari Banner Peringatan ke Filter Jatuh Tempo & Waiting List ---
-    document.getElementById('due-alert-action-btn').addEventListener('click', () => {
-      document.getElementById('filter-payment').value = 'DUE_SOON';
-      document.getElementById('filter-process').value = 'ALL';
-      document.querySelectorAll('.nav-tab').forEach(b => {
-        if (b.dataset.tab === 'vendors') b.click();
-      });
-      renderVendors();
-    });
-
-    document.getElementById('wl-alert-action-btn').addEventListener('click', () => {
-      document.getElementById('filter-process').value = 'Waiting List';
-      document.getElementById('filter-payment').value = 'ALL';
-      document.querySelectorAll('.nav-tab').forEach(b => {
-        if (b.dataset.tab === 'vendors') b.click();
-      });
-      renderVendors();
-    });
-
-    // --- Vendor Modal Logic ---
-    const vendorModal = document.getElementById('vendor-modal');
-    function updateRemainingPreview() {
-      const price = Number(document.getElementById('vendor-price').value) || 0;
-      const status = document.getElementById('vendor-payment-status').value;
-      const dp = status === 'Lunas' ? price : (Number(document.getElementById('vendor-dp').value) || 0);
-      const rem = Math.max(0, price - dp);
-      document.getElementById('vendor-remaining-preview').textContent = formatRupiah(rem);
-    }
-
-    document.getElementById('vendor-price').addEventListener('input', updateRemainingPreview);
-    document.getElementById('vendor-dp').addEventListener('input', updateRemainingPreview);
-    document.getElementById('vendor-payment-status').addEventListener('change', (e) => {
-      if (e.target.value === 'Lunas') {
-        document.getElementById('vendor-dp').value = document.getElementById('vendor-price').value || 0;
-      } else if (e.target.value === 'Belum Dibayar') {
-        document.getElementById('vendor-dp').value = 0;
-      }
-      updateRemainingPreview();
-    });
-
-    document.getElementById('open-add-vendor-btn').addEventListener('click', () => {
-      document.getElementById('vendor-modal-title').textContent = 'Tambah Vendor Baru';
-      document.getElementById('vendor-form').reset();
-      document.getElementById('vendor-id').value = '';
-      updateRemainingPreview();
-      vendorModal.classList.remove('hidden');
-    });
-
-    ['close-vendor-modal', 'cancel-vendor-btn'].forEach(id => {
-      document.getElementById(id).addEventListener('click', () => vendorModal.classList.add('hidden'));
-    });
-
-    window.editVendor = function(id) {
-      const v = appState.vendors.find(x => x.id === id);
-      if (!v) return;
-      document.getElementById('vendor-modal-title').textContent = 'Edit Vendor';
-      document.getElementById('vendor-id').value = v.id;
-      document.getElementById('vendor-category').value = v.category;
-      document.getElementById('vendor-name').value = v.name;
-      document.getElementById('vendor-price').value = v.price;
-      document.getElementById('vendor-dp').value = v.dp;
-      document.getElementById('vendor-payment-status').value = v.paymentStatus;
-      document.getElementById('vendor-process-status').value = v.processStatus;
-      document.getElementById('vendor-due-date').value = v.dueDate || '';
-      document.getElementById('vendor-notes').value = v.notes || '';
-      updateRemainingPreview();
-      vendorModal.classList.remove('hidden');
-    };
-
-    window.deleteVendor = function(id) {
-      const v = appState.vendors.find(x => x.id === id);
-      if (!v) return;
-      appState.vendors = appState.vendors.filter(x => x.id !== id);
-      pushNotification(`menghapus vendor "${v.name}" (${v.category})`);
-      persistState();
-      renderAll();
-      showToast(`Vendor "${v.name}" dihapus.`);
-    };
-
-    document.getElementById('vendor-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const id = document.getElementById('vendor-id').value;
-      const category = document.getElementById('vendor-category').value;
-      const name = document.getElementById('vendor-name').value.trim();
-      const price = Number(document.getElementById('vendor-price').value) || 0;
-      const paymentStatus = document.getElementById('vendor-payment-status').value;
-      const dp = paymentStatus === 'Lunas' ? price : (Number(document.getElementById('vendor-dp').value) || 0);
-      const processStatus = document.getElementById('vendor-process-status').value;
-      const dueDate = document.getElementById('vendor-due-date').value || '';
-      const notes = document.getElementById('vendor-notes').value.trim();
-
-      if (id) {
-        const idx = appState.vendors.findIndex(x => x.id === id);
-        if (idx !== -1) {
-          appState.vendors[idx] = {
-            ...appState.vendors[idx],
-            category, name, price, dp, paymentStatus, processStatus, dueDate, notes,
-            updatedBy: currentUser,
-            updatedAt: new Date().toISOString()
-          };
-        }
-        pushNotification(`memperbarui vendor "${name}" (${paymentStatus})`);
-        showToast('Perubahan vendor berhasil disimpan!');
-      } else {
-        appState.vendors.unshift({
-          id: 'v-' + Date.now(),
-          category, name, price, dp, paymentStatus, processStatus, dueDate, notes,
-          updatedBy: currentUser,
-          updatedAt: new Date().toISOString()
-        });
-        pushNotification(`menambahkan vendor baru "${name}" (${category})`);
-        showToast('Vendor baru berhasil ditambahkan!');
-      }
-
-      persistState();
-      renderAll();
-      vendorModal.classList.add('hidden');
-    });
-
-    // --- Filter Listeners ---
-    ['search-vendor-input', 'filter-category', 'filter-process', 'filter-payment'].forEach(id => {
-      document.getElementById(id).addEventListener('input', renderVendors);
-      document.getElementById(id).addEventListener('change', renderVendors);
-    });
-
-    // --- Balance Modal ---
-    const balanceModal = document.getElementById('balance-modal');
-    document.getElementById('add-balance-btn').addEventListener('click', () => {
-      document.getElementById('balance-mode').value = 'add';
-      document.getElementById('balance-modal-title').textContent = 'Tambah Saldo Tabungan';
-      document.getElementById('balance-input-label').textContent = 'Nominal Tambahan (Rp)';
-      document.getElementById('balance-amount-input').value = '';
-      balanceModal.classList.remove('hidden');
-    });
-    document.getElementById('edit-balance-btn').addEventListener('click', () => {
-      document.getElementById('balance-mode').value = 'set';
-      document.getElementById('balance-modal-title').textContent = 'Edit Total Saldo Saat Ini';
-      document.getElementById('balance-input-label').textContent = 'Total Saldo Baru (Rp)';
-      document.getElementById('balance-amount-input').value = appState.balance;
-      balanceModal.classList.remove('hidden');
-    });
-    document.getElementById('close-balance-modal').addEventListener('click', () => balanceModal.classList.add('hidden'));
-    document.getElementById('balance-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const mode = document.getElementById('balance-mode').value;
-      const amt = Number(document.getElementById('balance-amount-input').value) || 0;
-      if (mode === 'add') {
-        appState.balance += amt;
-        pushNotification(`menambah saldo tabungan sebesar ${formatRupiah(amt)}`);
-      } else {
-        appState.balance = amt;
-        pushNotification(`memperbarui total saldo menjadi ${formatRupiah(amt)}`);
-      }
-      persistState();
-      renderAll();
-      balanceModal.classList.add('hidden');
-      showToast('Saldo tabungan berhasil diperbarui!');
-    });
-
-    // --- Date Modal ---
-    const dateModal = document.getElementById('date-modal');
-    document.getElementById('edit-date-btn').addEventListener('click', () => {
-      document.getElementById('wedding-date-input').value = appState.weddingDate;
-      dateModal.classList.remove('hidden');
-    });
-    document.getElementById('close-date-modal').addEventListener('click', () => dateModal.classList.add('hidden'));
-    document.getElementById('date-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      appState.weddingDate = document.getElementById('wedding-date-input').value;
-      pushNotification(`mengubah tanggal Hari H menjadi ${formatDateIndo(appState.weddingDate)}`);
-      persistState();
-      startCountdown();
-      renderAll();
-      dateModal.classList.add('hidden');
-      showToast('Tanggal Hari H diperbarui!');
-    });
-
-    // --- Notif Modal ---
-    const notifModal = document.getElementById('notif-modal');
-    function openNotif() {
-      appState.unreadNotif = 0;
-      saveLocalState();
-      renderDashboard();
-      renderNotifications();
-      notifModal.classList.remove('hidden');
-    }
-    document.getElementById('open-notif-btn').addEventListener('click', openNotif);
-    document.getElementById('see-all-notif-btn').addEventListener('click', openNotif);
-    document.getElementById('close-notif-modal').addEventListener('click', () => notifModal.classList.add('hidden'));
-
-    // --- Web Notification Permission ---
-    document.getElementById('enable-web-notif-btn').addEventListener('click', async () => {
-      if (!('Notification' in window)) {
-        showToast('Browser ini tidak mendukung Web Notification.', 'error');
-        return;
-      }
-      const perm = await Notification.requestPermission();
-      if (perm === 'granted') {
-        showToast('Notifikasi popup berhasil diaktifkan!');
-      } else {
-        showToast('Izin notifikasi ditolak di browser.', 'info');
-      }
-    });
-
-    // --- Export JSON & CSV ---
-    function downloadFile(filename, content, mime) {
-      const blob = new Blob([content], { type: mime });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    document.getElementById('export-json-btn').addEventListener('click', () => {
-      downloadFile('weddingplan-dimas-laily-backup.json', JSON.stringify(appState, null, 2), 'application/json');
-      showToast('Backup JSON berhasil diunduh!');
-    });
-
-    document.getElementById('export-csv-btn').addEventListener('click', () => {
-      const header = ['Kategori', 'Nama Vendor', 'Harga Total', 'DP Dibayar', 'Sisa Kurang Bayar', 'Status Pembayaran', 'Status Proses', 'Diinput Oleh', 'Catatan'];
-      const rows = (appState.vendors || []).map(v => {
-        const dp = v.paymentStatus === 'Lunas' ? v.price : v.dp;
-        const rem = Math.max(0, v.price - dp);
-        return [v.category, v.name, v.price, dp, rem, v.paymentStatus, v.processStatus, v.updatedBy || '', (v.notes || '').replace(/"/g, '""')]
-          .map(val => `"${val}"`).join(',');
-      });
-      const csv = [header.join(','), ...rows].join('\n');
-      downloadFile('weddingplan-dimas-laily-vendor.csv', csv, 'text/csv;charset=utf-8;');
-      showToast('File CSV berhasil diunduh!');
-    });
-
-    // --- Download File Aplikasi (.html) untuk dijalankan langsung di HP ---
-    document.getElementById('download-app-html-btn').addEventListener('click', () => {
-      try {
-        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        downloadFile('WeddingPlan-Dimas-Laily.html', htmlContent, 'text/html;charset=utf-8;');
-        showToast('File aplikasi (.html) berhasil diunduh! Buka di Chrome/Safari HP Anda.');
-      } catch (e) {
-        showToast('Gagal mengunduh file aplikasi.', 'error');
-      }
-    });
-
-    // --- Auto Login jika sesi tersimpan ---
-    if (currentUser) {
-      enterApp(currentUser);
-    }
-  </script>
+  <!-- Main App Script (ES Module) -->
+  <script type="module" src="app.js"></script>
 </body>
 </html>

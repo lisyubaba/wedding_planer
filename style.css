@@ -1,0 +1,90 @@
+/* ... existing code ... */
+@keyframes fadeIn {
+from {
+opacity: 0;
+transform: translateY(6px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+/* ================================= /
+/ DARK MODE (Dark Matcha Theme)     /
+/ ================================= */
+body.dark-mode {
+background-color: #151B14 !important;
+color: #EAF0E4 !important;
+}
+
+body.dark-mode #auth-screen {
+background: linear-gradient(180deg, #151B14 0%, #1B2319 55%, #222C20 100%) !important;
+}
+
+body.dark-mode header {
+background-color: rgba(25, 32, 23, 0.94) !important;
+border-color: rgba(163, 184, 108, 0.16) !important;
+}
+
+body.dark-mode .ig-bottom-bar {
+background: rgba(25, 32, 23, 0.96) !important;
+border-top-color: rgba(163, 184, 108, 0.16) !important;
+}
+
+body.dark-mode .glass-card {
+background: rgba(31, 40, 29, 0.92) !important;
+border-color: rgba(143, 175, 114, 0.22) !important;
+box-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.45) !important;
+}
+
+body.dark-mode .text-charcoal {
+color: #EAF0E4 !important;
+}
+
+body.dark-mode .text-stone-500,
+body.dark-mode .text-stone-600 {
+color: #AEBEA4 !important;
+}
+
+body.dark-mode .text-stone-400 {
+color: #85967B !important;
+}
+
+body.dark-mode .bg-cream-dark,
+body.dark-mode .bg-cream/60,
+body.dark-mode .bg-cream/70,
+body.dark-mode .bg-cream/40 {
+background-color: #263123 !important;
+color: #DCE5D5 !important;
+}
+
+body.dark-mode .bg-white {
+background-color: #1F281D !important;
+color: #EAF0E4 !important;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+background-color: #263123 !important;
+border-color: rgba(143, 175, 114, 0.28) !important;
+color: #EAF0E4 !important;
+}
+
+body.dark-mode .border-stone-100,
+body.dark-mode .border-stone-200,
+body.dark-mode .border-stone-200/80 {
+border-color: rgba(143, 175, 114, 0.18) !important;
+}
+
+body.dark-mode .bg-amber-50 {
+background-color: rgba(120, 88, 22, 0.25) !important;
+border-color: rgba(217, 174, 80, 0.35) !important;
+color: #F3DFB1 !important;
+}
+
+body.dark-mode .bg-red-50/50 {
+background-color: rgba(209, 73, 91, 0.14) !important;
+border-color: rgba(209, 73, 91, 0.3) !important;
+}
