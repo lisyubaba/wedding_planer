@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>WeddingPlan Dimas & Laily</title>
 
   <!-- PWA Meta Tags untuk Android & iPhone -->
@@ -10,7 +10,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="WeddingPlan" />
-  <link id="pwa-manifest" rel="manifest" href="#" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23B76E79'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='48' fill='%23FAF6F0'>💍</text></svg>" />
 
   <!-- Tailwind CSS -->
@@ -52,11 +51,21 @@
   </script>
 
   <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
     body {
       background-color: #FAF6F0;
       color: #2D2A26;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: contain;
+    }
+    .safe-bottom {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+    .safe-top {
+      padding-top: max(0.75rem, env(safe-area-inset-top));
     }
     .glass-card {
       background: rgba(255, 255, 255, 0.88);
@@ -174,7 +183,7 @@
   <div id="main-app" class="hidden flex-col min-h-screen pb-24">
 
     <!-- Header Sticky -->
-    <header class="sticky top-0 z-30 glass-card border-b border-gold/15 px-4 py-3">
+    <header class="sticky top-0 z-30 glass-card border-b border-gold/15 px-3.5 sm:px-4 pb-3 safe-top">
       <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-10 h-10 rounded-xl gradient-hero flex items-center justify-center text-white shadow-sm shrink-0">
@@ -218,6 +227,24 @@
 
       <!-- TAB 1: DASHBOARD -->
       <section id="view-dashboard" class="space-y-5 fade-in">
+
+        <!-- Banner Peringatan Tagihan Jatuh Tempo (Muncul Otomatis) -->
+        <div id="due-alert-banner" class="hidden rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-red-500 to-amber-500 text-white shadow-soft">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-bell-concierge text-lg animate-pulse"></i>
+              </div>
+              <div>
+                <h3 id="due-alert-title" class="font-bold text-sm sm:text-base">Ada Tagihan Mendekati Deadline!</h3>
+                <p id="due-alert-desc" class="text-xs text-white/90 mt-0.5">Segera lunasi agar persiapan pernikahan tetap lancar.</p>
+              </div>
+            </div>
+            <button id="due-alert-action-btn" class="px-3 py-2 rounded-xl bg-white text-red-600 text-xs font-bold shadow-sm hover:bg-cream transition shrink-0">
+              Lihat Tagihan
+            </button>
+          </div>
+        </div>
 
         <!-- Hero Countdown Card -->
         <div class="gradient-hero rounded-3xl p-5 sm:p-6 text-white shadow-soft relative overflow-hidden">
@@ -392,6 +419,7 @@
             </select>
             <select id="filter-payment" class="px-3 py-1.5 rounded-xl bg-cream-dark text-charcoal text-[11px] font-semibold outline-none shrink-0">
               <option value="ALL">Semua Pembayaran</option>
+              <option value="DUE_SOON">Jatuh Tempo / Perlu Dibayar</option>
               <option value="Belum Dibayar">Belum Dibayar</option>
               <option value="Sudah DP">Sudah DP</option>
               <option value="Lunas">Lunas</option>
@@ -444,10 +472,15 @@
           </div>
 
           <div class="pt-4 border-t border-stone-100">
-            <h3 class="text-sm font-bold text-charcoal mb-1.5">Cara Install di Android / iPhone</h3>
+            <h3 class="text-sm font-bold text-charcoal mb-1.5">Download & Install di HP (Android / iPhone)</h3>
+            <p class="text-xs text-stone-500 mb-3">Simpan file aplikasi ini ke HP Anda atau tambahkan ke layar utama agar terasa seperti aplikasi asli dan bisa dibuka tanpa internet.</p>
+            <button id="download-app-html-btn" class="w-full py-3 px-4 mb-3 rounded-2xl gradient-hero text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-md shadow-rosegold/20 active:scale-[0.99] transition">
+              <i class="fa-solid fa-mobile-screen-button text-sm"></i> Download File Aplikasi (.html)
+            </button>
             <ul class="text-xs text-stone-500 space-y-1.5 list-disc pl-4">
               <li><strong>Android (Chrome):</strong> Ketuk ikon titik tiga di kanan atas, lalu pilih <em>"Tambahkan ke layar utama"</em> / <em>"Install App"</em>.</li>
               <li><strong>iPhone (Safari):</strong> Ketuk ikon <em>Share</em> (kotak dengan panah ke atas), lalu pilih <em>"Add to Home Screen"</em>.</li>
+              <li><strong>Via File Unduhan:</strong> Setelah file <code>WeddingPlan-Dimas-Laily.html</code> terunduh, buka file tersebut menggunakan Chrome atau Safari di HP Anda.</li>
             </ul>
           </div>
         </div>
@@ -456,7 +489,7 @@
     </main>
 
     <!-- Bottom Navigation Bar (Mobile-First) -->
-    <nav class="fixed bottom-0 left-0 right-0 z-30 glass-card border-t border-gold/20 px-4 py-2">
+    <nav class="fixed bottom-0 left-0 right-0 z-30 glass-card border-t border-gold/20 px-4 pt-2 safe-bottom">
       <div class="max-w-md mx-auto flex items-center justify-around">
         <button data-tab="dashboard" class="nav-tab flex flex-col items-center gap-1 py-1 px-4 rounded-2xl text-rosegold font-semibold transition">
           <i class="fa-solid fa-chart-pie text-lg"></i>
@@ -548,6 +581,12 @@
         </div>
 
         <div>
+          <label class="block text-xs font-semibold text-stone-600 mb-1">Tenggat Waktu Pelunasan (Deadline)</label>
+          <input type="date" id="vendor-due-date" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/60 border border-stone-200 text-sm outline-none focus:border-rosegold" />
+          <p class="text-[10px] text-stone-400 mt-1 ml-1">Sistem akan otomatis memberi notifikasi jika sisa bayar mendekati / melewati tanggal ini.</p>
+        </div>
+
+        <div>
           <label class="block text-xs font-semibold text-stone-600 mb-1">Catatan / Kontak WhatsApp (Opsional)</label>
           <textarea id="vendor-notes" rows="2" placeholder="Nomor WA, alamat, atau catatan paket..." class="w-full px-3.5 py-2.5 rounded-xl bg-cream/60 border border-stone-200 text-sm outline-none focus:border-rosegold"></textarea>
         </div>
@@ -621,28 +660,75 @@
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // --- Daftarkan Manifest PWA Dinamis ---
-    const manifestObj = {
-      name: "WeddingPlan Dimas & Laily",
-      short_name: "WeddingPlan",
-      description: "Aplikasi persiapan pernikahan Dimas & Laily",
-      start_url: ".",
-      display: "standalone",
-      background_color: "#FAF6F0",
-      theme_color: "#B76E79",
-      icons: [
-        {
-          src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%23B76E79'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='96' fill='%23FAF6F0'>💍</text></svg>",
-          sizes: "192x192",
-          type: "image/svg+xml"
-        }
-      ]
-    };
-    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
-    document.getElementById('pwa-manifest').href = URL.createObjectURL(manifestBlob);
+    // --- Daftarkan Manifest PWA Dinamis (Blob URL agar aman dalam 1 file) ---
+    function registerDynamicPWA() {
+      try {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#B76E79"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="96" fill="#FAF6F0">💍</text></svg>`;
+        const iconUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(iconSvg)}`;
+        const manifest = {
+          name: 'WeddingPlan Dimas & Laily',
+          short_name: 'WeddingPlan',
+          description: 'Aplikasi Persiapan Pernikahan Offline & Online',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#FAF6F0',
+          theme_color: '#B76E79',
+          icons: [
+            { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = manifestUrl;
+        document.head.appendChild(link);
+      } catch (e) {
+        console.warn('Manifest PWA dinamis dilewati:', e);
+      }
 
-    // --- Data Awal (Contoh Realistis) ---
+      // Service Worker offline ringan (aktif jika di-host di HTTPS atau localhost)
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        const swCode = `
+          const CACHE_NAME = 'weddingplan-cache-v1';
+          self.addEventListener('install', (e) => {
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', (e) => {
+            e.waitUntil(self.clients.claim());
+          });
+          self.addEventListener('fetch', (e) => {
+            if (e.request.method !== 'GET') return;
+            e.respondWith(
+              fetch(e.request).catch(() => caches.match(e.request))
+            );
+          });
+        `;
+        try {
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        } catch {}
+      }
+    }
+    registerDynamicPWA();
+
+    // --- Data Awal (Contoh Realistis dengan Variasi Deadline) ---
     const STORAGE_KEY = 'weddingplan_dimas_laily_v1';
+    const DUE_NOTIF_FLAG_KEY = 'weddingplan_due_notif_date_v1';
+
+    // Helper tanggal relatif terhadap hari ini agar contoh deadline selalu relevan
+    function getRelativeDateISO(offsetDays) {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() + offsetDays);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
     const DEFAULT_VENDORS = [
       {
         id: 'v-dekor-1',
@@ -652,6 +738,7 @@
         dp: 6000000,
         paymentStatus: 'Sudah DP',
         processStatus: 'Sudah Dapat',
+        dueDate: getRelativeDateISO(-3), // Lewat deadline 3 hari
         notes: 'Pelaminan modern krem & sage, akad + resepsi. WA: 0812-3456-7890',
         updatedBy: 'Laily',
         updatedAt: '2026-12-20T10:15:00.000Z'
@@ -664,6 +751,7 @@
         dp: 9500000,
         paymentStatus: 'Lunas',
         processStatus: 'Sudah Dapat',
+        dueDate: getRelativeDateISO(-10),
         notes: 'Include album kolase, video cinematic 3 menit & drone.',
         updatedBy: 'Dimas',
         updatedAt: '2026-12-22T14:30:00.000Z'
@@ -676,6 +764,7 @@
         dp: 3000000,
         paymentStatus: 'Sudah DP',
         processStatus: 'Sudah Dapat',
+        dueDate: getRelativeDateISO(2), // Jatuh tempo 2 hari lagi
         notes: 'Include rias pengantin + 2 pasang orang tua & busana.',
         updatedBy: 'Laily',
         updatedAt: '2026-12-24T09:00:00.000Z'
@@ -688,6 +777,7 @@
         dp: 0,
         paymentStatus: 'Belum Dibayar',
         processStatus: 'Waiting List',
+        dueDate: getRelativeDateISO(25), // Masih jauh (> 7 hari)
         notes: 'Estimasi 500 porsi, jadwal test food minggu depan.',
         updatedBy: 'Dimas',
         updatedAt: '2026-12-25T16:45:00.000Z'
@@ -701,12 +791,14 @@
       notifications: [
         {
           id: 'n-1',
+          type: 'activity',
           message: 'Menambahkan vendor Catering "Rasa Nusantara Catering" (Waiting List)',
           by: 'Dimas',
           time: '2026-12-25T16:45:00.000Z'
         },
         {
           id: 'n-2',
+          type: 'activity',
           message: 'Membayar DP Rp 3.000.000 untuk MUA "Nadia MakeUp Artist"',
           by: 'Laily',
           time: '2026-12-24T09:00:00.000Z'
@@ -715,48 +807,22 @@
       unreadNotif: 2
     };
 
-    // --- State Aplikasi ---
+    // --- State Global & Helper Functions ---
     let appState = loadLocalState();
     let currentUser = localStorage.getItem('wp_current_user') || null;
     let isRegisterMode = false;
     let countdownInterval = null;
-
-    // Firebase variables (opsional otomatis jika environment menyediakan)
     let db = null;
     let useCloud = false;
-    let appId = typeof __app_id !== 'undefined' ? __app_id : 'default-wedding-app';
-
-    // --- Helper Format Rupiah & Waktu ---
-    function formatRupiah(num) {
-      const n = Number(num) || 0;
-      return 'Rp ' + n.toLocaleString('id-ID');
-    }
-
-    function formatDateIndo(dateStr) {
-      try {
-        const d = new Date(dateStr + 'T00:00:00');
-        return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-      } catch {
-        return dateStr;
-      }
-    }
-
-    function timeAgo(isoStr) {
-      try {
-        const diff = Math.floor((Date.now() - new Date(isoStr).getTime()) / 1000);
-        if (diff < 60) return 'Baru saja';
-        if (diff < 3600) return `${Math.floor(diff / 60)} mnt lalu`;
-        if (diff < 86400) return `${Math.floor(diff / 3600)} jam lalu`;
-        return new Date(isoStr).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
-      } catch {
-        return '';
-      }
-    }
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
 
     function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { ...DEFAULT_STATE, ...parsed };
+        }
       } catch (e) {
         console.warn('Gagal membaca localStorage:', e);
       }
@@ -771,23 +837,166 @@
       }
     }
 
+    function formatRupiah(num) {
+      return 'Rp ' + (Number(num) || 0).toLocaleString('id-ID');
+    }
+
+    function formatDateIndo(dateStr) {
+      if (!dateStr) return '-';
+      try {
+        const d = new Date(dateStr + 'T00:00:00');
+        return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      } catch {
+        return dateStr;
+      }
+    }
+
+    function timeAgo(isoStr) {
+      if (!isoStr) return '';
+      const diffMs = Date.now() - new Date(isoStr).getTime();
+      const mins = Math.floor(diffMs / 60000);
+      if (mins < 1) return 'Baru saja';
+      if (mins < 60) return `${mins} mnt lalu`;
+      const hours = Math.floor(mins / 60);
+      if (hours < 24) return `${hours} jam lalu`;
+      const days = Math.floor(hours / 24);
+      if (days === 1) return 'Kemarin';
+      if (days < 30) return `${days} hari lalu`;
+      return formatDateIndo(isoStr.slice(0, 10));
+    }
+
     function showToast(msg, type = 'success') {
       const container = document.getElementById('toast-container');
-      const el = document.createElement('div');
+      if (!container) return;
+      const toast = document.createElement('div');
       const bg = type === 'error' ? 'bg-red-600' : type === 'info' ? 'bg-charcoal' : 'bg-sage';
-      el.className = `${bg} text-white px-4 py-3 rounded-2xl shadow-lg text-xs font-medium flex items-center gap-2.5 fade-in pointer-events-auto`;
-      el.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : type === 'info' ? 'fa-bell' : 'fa-circle-check'}"></i><span>${msg}</span>`;
-      container.appendChild(el);
+      toast.className = `${bg} text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2 pointer-events-auto fade-in`;
+      const icon = type === 'error' ? 'fa-circle-exclamation' : type === 'info' ? 'fa-circle-info' : 'fa-circle-check';
+      toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${msg}</span>`;
+      container.appendChild(toast);
       setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transition = 'opacity 0.3s';
-        setTimeout(() => el.remove(), 300);
-      }, 3200);
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // --- Helper Deteksi Status Deadline Vendor ---
+    function getVendorDueInfo(v) {
+      const price = Number(v.price) || 0;
+      const dp = v.paymentStatus === 'Lunas' ? price : (Number(v.dp) || 0);
+      const remaining = Math.max(0, price - dp);
+
+      if (remaining <= 0 || v.paymentStatus === 'Lunas') {
+        return { status: 'PAID', daysDiff: null, remaining: 0, isUrgent: false };
+      }
+      if (!v.dueDate) {
+        return { status: 'NO_DATE', daysDiff: null, remaining, isUrgent: false };
+      }
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const due = new Date(v.dueDate + 'T00:00:00');
+      const diffMs = due.getTime() - today.getTime();
+      const daysDiff = Math.round(diffMs / (1000 * 60 * 60 * 24));
+
+      if (daysDiff < 0) {
+        return { status: 'OVERDUE', daysDiff, remaining, isUrgent: true };
+      }
+      if (daysDiff === 0) {
+        return { status: 'DUE_TODAY', daysDiff: 0, remaining, isUrgent: true };
+      }
+      if (daysDiff <= 7) {
+        return { status: 'DUE_SOON', daysDiff, remaining, isUrgent: true };
+      }
+      return { status: 'SAFE', daysDiff, remaining, isUrgent: false };
+    }
+
+    // --- Pemindaian Otomatis Tagihan Belum Lunas & Mendekati/Melewati Deadline ---
+    function checkDueBillsAndNotify() {
+      const urgentVendors = (appState.vendors || [])
+        .map(v => ({ vendor: v, due: getVendorDueInfo(v) }))
+        .filter(item => item.due.isUrgent);
+
+      const banner = document.getElementById('due-alert-banner');
+      if (urgentVendors.length === 0) {
+        banner.classList.add('hidden');
+        return;
+      }
+
+      const totalUrgentRemaining = urgentVendors.reduce((acc, item) => acc + item.due.remaining, 0);
+      const overdueCount = urgentVendors.filter(item => item.due.status === 'OVERDUE').length;
+      const todayCount = urgentVendors.filter(item => item.due.status === 'DUE_TODAY').length;
+
+      banner.classList.remove('hidden');
+      const titleEl = document.getElementById('due-alert-title');
+      const descEl = document.getElementById('due-alert-desc');
+
+      if (overdueCount > 0) {
+        titleEl.textContent = `${urgentVendors.length} Tagihan Perlu Dibayar (${overdueCount} Terlambat!)`;
+      } else if (todayCount > 0) {
+        titleEl.textContent = `${urgentVendors.length} Tagihan Jatuh Tempo Hari Ini!`;
+      } else {
+        titleEl.textContent = `${urgentVendors.length} Tagihan Mendekati Deadline (≤ 7 Hari)`;
+      }
+      descEl.textContent = `Total sisa kurang bayar yang harus segera disiapkan: ${formatRupiah(totalUrgentRemaining)}.`;
+
+      // Masukkan ke list notifikasi lonceng secara unik (tanpa duplikat hari ini)
+      const todayKey = getRelativeDateISO(0);
+      let addedToBell = false;
+
+      urgentVendors.forEach(({ vendor, due }) => {
+        const notifId = `due-${vendor.id}-${todayKey}`;
+        const exists = (appState.notifications || []).some(n => n.id === notifId);
+        if (!exists) {
+          let label = '';
+          if (due.status === 'OVERDUE') {
+            label = `TERLAMBAT ${Math.abs(due.daysDiff)} hari!`;
+          } else if (due.status === 'DUE_TODAY') {
+            label = `Jatuh tempo HARI INI!`;
+          } else {
+            label = `Jatuh tempo dalam ${due.daysDiff} hari.`;
+          }
+
+          appState.notifications.unshift({
+            id: notifId,
+            type: 'due',
+            status: due.status,
+            message: `Tagihan "${vendor.name}" (${vendor.category}) sisa ${formatRupiah(due.remaining)} — ${label}`,
+            by: 'Pengingat Deadline',
+            time: new Date().toISOString()
+          });
+          appState.unreadNotif = (appState.unreadNotif || 0) + 1;
+          addedToBell = true;
+        }
+      });
+
+      if (addedToBell) {
+        if (appState.notifications.length > 40) {
+          appState.notifications = appState.notifications.slice(0, 40);
+        }
+        saveLocalState();
+      }
+
+      // Picu Web Notification sekali sehari (anti-spam) untuk tagihan OVERDUE / DUE_TODAY
+      const criticalVendors = urgentVendors.filter(item => item.due.status === 'OVERDUE' || item.due.status === 'DUE_TODAY');
+      if (criticalVendors.length > 0 && 'Notification' in window && Notification.permission === 'granted') {
+        const lastFlag = localStorage.getItem(DUE_NOTIF_FLAG_KEY);
+        if (lastFlag !== todayKey) {
+          localStorage.setItem(DUE_NOTIF_FLAG_KEY, todayKey);
+          try {
+            new Notification('Pengingat Tagihan WeddingPlan', {
+              body: `Ada ${criticalVendors.length} tagihan vendor yang sudah jatuh tempo / terlambat dibayar. Segera cek aplikasi!`
+            });
+          } catch {}
+        }
+      }
     }
 
     function pushNotification(message, triggerBrowser = true) {
       const newNotif = {
         id: 'n-' + Date.now(),
+        type: 'activity',
         message,
         by: currentUser || 'Pasangan',
         time: new Date().toISOString()
@@ -1019,7 +1228,10 @@
         const matchQ = !q || v.name.toLowerCase().includes(q) || v.category.toLowerCase().includes(q);
         const matchCat = cat === 'ALL' || v.category === cat;
         const matchProc = proc === 'ALL' || v.processStatus === proc;
-        const matchPay = pay === 'ALL' || v.paymentStatus === pay;
+        let matchPay = pay === 'ALL' || v.paymentStatus === pay;
+        if (pay === 'DUE_SOON') {
+          matchPay = getVendorDueInfo(v).isUrgent;
+        }
         return matchQ && matchCat && matchProc && matchPay;
       });
 
@@ -1040,6 +1252,20 @@
         const price = Number(v.price) || 0;
         const dp = v.paymentStatus === 'Lunas' ? price : (Number(v.dp) || 0);
         const remaining = Math.max(0, price - dp);
+        const dueInfo = getVendorDueInfo(v);
+
+        let dueBadgeHtml = '';
+        if (dueInfo.status === 'PAID') {
+          dueBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-sage-light text-sage text-[10px] font-bold"><i class="fa-solid fa-check mr-1"></i>Lunas</span>`;
+        } else if (dueInfo.status === 'OVERDUE') {
+          dueBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-red-600 text-white text-[10px] font-bold animate-pulse"><i class="fa-solid fa-circle-exclamation mr-1"></i>TERLAMBAT ${Math.abs(dueInfo.daysDiff)} Hari</span>`;
+        } else if (dueInfo.status === 'DUE_TODAY') {
+          dueBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-orange-500 text-white text-[10px] font-bold"><i class="fa-solid fa-clock mr-1"></i>Jatuh Tempo HARI INI!</span>`;
+        } else if (dueInfo.status === 'DUE_SOON') {
+          dueBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-bold"><i class="fa-solid fa-hourglass-half mr-1"></i>Jatuh Tempo dlm ${dueInfo.daysDiff} Hari</span>`;
+        } else if (dueInfo.status === 'SAFE' && v.dueDate) {
+          dueBadgeHtml = `<span class="px-2 py-0.5 rounded-lg bg-cream-dark text-stone-500 text-[10px] font-medium"><i class="fa-regular fa-calendar mr-1"></i>Deadline: ${formatDateIndo(v.dueDate)}</span>`;
+        }
 
         const payBadgeClass = v.paymentStatus === 'Lunas'
           ? 'bg-sage-light text-sage'
@@ -1052,23 +1278,24 @@
           : 'bg-stone-200/70 text-stone-600';
 
         return `
-          <div class="glass-card rounded-3xl p-4 shadow-card hover:shadow-soft transition">
+          <div class="glass-card rounded-3xl p-4 shadow-card hover:shadow-soft transition ${dueInfo.status === 'OVERDUE' ? 'border border-red-300' : dueInfo.status === 'DUE_TODAY' ? 'border border-orange-300' : ''}">
             <div class="flex items-start justify-between gap-2 mb-2.5">
               <div>
                 <div class="flex flex-wrap items-center gap-1.5 mb-1">
                   <span class="px-2 py-0.5 rounded-lg bg-cream-dark text-stone-600 text-[10px] font-semibold">${v.category}</span>
                   <span class="px-2 py-0.5 rounded-lg ${procBadgeClass} text-[10px] font-semibold">${v.processStatus}</span>
-                  <span class="px-2 py-0.5 rounded-lg ${payBadgeClass} text-[10px] font-semibold">${v.paymentStatus}</span>
-                </div>
-                <h4 class="font-bold text-base text-charcoal">${v.name}</h4>
+            <div class="grid grid-cols-3 gap-1.5 sm:gap-2 bg-cream/60 rounded-2xl p-2 sm:p-2.5 text-center my-2.5">
+              <div class="min-w-0">
+                <div class="text-[9px] sm:text-[10px] text-stone-400">Harga Total</div>
+                <div class="text-[11px] sm:text-xs font-bold text-charcoal break-words">${formatRupiah(price)}</div>
               </div>
-              <div class="flex gap-1.5 shrink-0">
-                <button onclick="window.editVendor('${v.id}')" class="w-8 h-8 rounded-xl bg-cream-dark text-stone-600 hover:text-rosegold flex items-center justify-center text-xs transition" title="Edit">
-                  <i class="fa-solid fa-pen"></i>
-                </button>
-                <button onclick="window.deleteVendor('${v.id}')" class="w-8 h-8 rounded-xl bg-cream-dark text-stone-600 hover:text-red-500 flex items-center justify-center text-xs transition" title="Hapus">
-                  <i class="fa-solid fa-trash"></i>
-                </button>
+              <div class="border-x border-stone-200/70 px-1 min-w-0">
+                <div class="text-[9px] sm:text-[10px] text-stone-400">DP Dibayar</div>
+                <div class="text-[11px] sm:text-xs font-bold text-sage break-words">${formatRupiah(dp)}</div>
+              </div>
+              <div class="min-w-0">
+                <div class="text-[9px] sm:text-[10px] text-stone-400">Kurang Bayar</div>
+                <div class="text-[11px] sm:text-xs font-bold break-words ${remaining > 0 ? 'text-rosegold' : 'text-sage'}">${formatRupiah(remaining)}</div>
               </div>
             </div>
 
@@ -1105,21 +1332,38 @@
         container.innerHTML = `<p class="text-xs text-stone-400 text-center py-6">Belum ada riwayat notifikasi.</p>`;
         return;
       }
-      container.innerHTML = items.map(n => `
-        <div class="flex items-start gap-3 p-3 rounded-2xl bg-cream/60">
-          <div class="w-8 h-8 rounded-full gradient-hero text-white flex items-center justify-center text-xs font-bold shrink-0">
-            ${(n.by || 'P')[0].toUpperCase()}
+      container.innerHTML = items.map(n => {
+        const isDue = n.type === 'due';
+        const isOverdue = n.status === 'OVERDUE';
+        const cardBg = isDue
+          ? (isOverdue ? 'bg-red-50 border border-red-200' : 'bg-amber-50 border border-amber-200')
+          : 'bg-cream/60';
+        const iconWrap = isDue
+          ? (isOverdue ? 'bg-red-500 text-white' : 'bg-amber-500 text-white')
+          : 'gradient-hero text-white';
+        const iconHtml = isDue
+          ? `<i class="fa-solid fa-triangle-exclamation text-xs"></i>`
+          : (n.by || 'P')[0].toUpperCase();
+
+        return `
+          <div class="flex items-start gap-3 p-3 rounded-2xl ${cardBg}">
+            <div class="w-8 h-8 rounded-full ${iconWrap} flex items-center justify-center text-xs font-bold shrink-0">
+              ${iconHtml}
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs text-charcoal leading-snug">
+                <span class="font-semibold ${isDue ? (isOverdue ? 'text-red-600' : 'text-amber-700') : ''}">${n.by}</span> ${n.message}
+              </p>
+              <span class="text-[10px] text-stone-400">${timeAgo(n.time)}</span>
+            </div>
           </div>
-          <div class="flex-1 min-w-0">
-            <p class="text-xs text-charcoal leading-snug"><span class="font-semibold">${n.by}</span> ${n.message}</p>
-            <span class="text-[10px] text-stone-400">${timeAgo(n.time)}</span>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function renderAll() {
       document.getElementById('header-user-name').textContent = currentUser || 'Pasangan';
+      checkDueBillsAndNotify();
       renderDashboard();
       renderVendors();
       renderNotifications();
@@ -1184,13 +1428,22 @@
           document.getElementById(`view-${t}`).classList.toggle('hidden', t !== target);
         });
         document.querySelectorAll('.nav-tab').forEach(b => {
-          if (b.dataset.tab === target) {
-            b.className = 'nav-tab flex flex-col items-center gap-1 py-1 px-4 rounded-2xl text-rosegold font-semibold transition';
-          } else {
-            b.className = 'nav-tab flex flex-col items-center gap-1 py-1 px-4 rounded-2xl text-stone-400 hover:text-charcoal transition';
-          }
+          const isActive = b.dataset.tab === target;
+          b.className = isActive
+            ? 'nav-tab flex flex-col items-center gap-1 py-1 px-4 rounded-2xl text-rosegold font-semibold transition'
+            : 'nav-tab flex flex-col items-center gap-1 py-1 px-4 rounded-2xl text-stone-400 hover:text-charcoal transition';
         });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
+    });
+
+    // --- Tombol Pintas dari Banner Peringatan ke Filter Jatuh Tempo ---
+    document.getElementById('due-alert-action-btn').addEventListener('click', () => {
+      document.getElementById('filter-payment').value = 'DUE_SOON';
+      document.querySelectorAll('.nav-tab').forEach(b => {
+        if (b.dataset.tab === 'vendors') b.click();
+      });
+      renderVendors();
     });
 
     // --- Vendor Modal Logic ---
@@ -1237,6 +1490,7 @@
       document.getElementById('vendor-dp').value = v.dp;
       document.getElementById('vendor-payment-status').value = v.paymentStatus;
       document.getElementById('vendor-process-status').value = v.processStatus;
+      document.getElementById('vendor-due-date').value = v.dueDate || '';
       document.getElementById('vendor-notes').value = v.notes || '';
       updateRemainingPreview();
       vendorModal.classList.remove('hidden');
@@ -1261,6 +1515,7 @@
       const paymentStatus = document.getElementById('vendor-payment-status').value;
       const dp = paymentStatus === 'Lunas' ? price : (Number(document.getElementById('vendor-dp').value) || 0);
       const processStatus = document.getElementById('vendor-process-status').value;
+      const dueDate = document.getElementById('vendor-due-date').value || '';
       const notes = document.getElementById('vendor-notes').value.trim();
 
       if (id) {
@@ -1268,7 +1523,7 @@
         if (idx !== -1) {
           appState.vendors[idx] = {
             ...appState.vendors[idx],
-            category, name, price, dp, paymentStatus, processStatus, notes,
+            category, name, price, dp, paymentStatus, processStatus, dueDate, notes,
             updatedBy: currentUser,
             updatedAt: new Date().toISOString()
           };
@@ -1278,7 +1533,7 @@
       } else {
         appState.vendors.unshift({
           id: 'v-' + Date.now(),
-          category, name, price, dp, paymentStatus, processStatus, notes,
+          category, name, price, dp, paymentStatus, processStatus, dueDate, notes,
           updatedBy: currentUser,
           updatedAt: new Date().toISOString()
         });
@@ -1403,6 +1658,17 @@
       const csv = [header.join(','), ...rows].join('\n');
       downloadFile('weddingplan-dimas-laily-vendor.csv', csv, 'text/csv;charset=utf-8;');
       showToast('File CSV berhasil diunduh!');
+    });
+
+    // --- Download File Aplikasi (.html) untuk dijalankan langsung di HP ---
+    document.getElementById('download-app-html-btn').addEventListener('click', () => {
+      try {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        downloadFile('WeddingPlan-Dimas-Laily.html', htmlContent, 'text/html;charset=utf-8;');
+        showToast('File aplikasi (.html) berhasil diunduh! Buka di Chrome/Safari HP Anda.');
+      } catch (e) {
+        showToast('Gagal mengunduh file aplikasi.', 'error');
+      }
     });
 
     // --- Auto Login jika sesi tersimpan ---
