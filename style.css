@@ -1,17 +1,78 @@
-/* ... existing code ... */
-body.dark-mode .bg-red-50/50 {
-background-color: rgba(209, 73, 91, 0.14) !important;
-border-color: rgba(209, 73, 91, 0.3) !important;
+html, body {
+max-width: 100%;
+overflow-x: clip;
+overflow-y: auto;
+font-size: 16px;
+-webkit-text-size-adjust: 100%;
+-webkit-overflow-scrolling: touch;
+touch-action: pan-y;
 }
 
-/* Optimasi khusus tombol "Edit Saldo" di mode malam */
-body.dark-mode #edit-balance-btn {
-background-color: #DDE8D3 !important;
-color: #1F2B1C !important;
-border: 1px solid rgba(143, 175, 114, 0.45) !important;
+body {
+background-color: #F5F7F1;
+color: #242B22;
+-webkit-tap-highlight-color: transparent;
+min-height: 100dvh;
 }
 
-body.dark-mode #edit-balance-btn:hover {
-background-color: #CFE0C1 !important;
-color: #151F13 !important;
+.safe-bottom {
+padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
+}
+
+.safe-top {
+padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.ig-bottom-bar {
+position: fixed;
+bottom: 0;
+left: 0;
+right: 0;
+z-index: 50;
+min-height: 68px;
+background: rgba(255, 255, 255, 0.96);
+backdrop-filter: blur(16px);
+-webkit-backdrop-filter: blur(16px);
+border-top: 1px solid rgba(45, 42, 38, 0.1);
+box-shadow: 0 -4px 20px rgba(45, 42, 38, 0.06);
+}
+
+.touch-target {
+min-height: 44px;
+min-width: 44px;
+}
+
+.glass-card {
+background: rgba(255, 255, 255, 0.92);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+border: 1px solid rgba(106, 141, 94, 0.22);
+}
+
+.gradient-hero {
+background: linear-gradient(135deg, #4E6B44 0%, #6A8D5E 55%, #8FAF72 100%);
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+display: none;
+}
+
+.hide-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+
+.fade-in {
+animation: fadeIn 0.25s ease-out forwards;
+}
+
+@keyframes fadeIn {
+from {
+opacity: 0;
+transform: translateY(6px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
 }

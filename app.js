@@ -45,30 +45,10 @@ function registerDynamicPWA() {
 registerDynamicPWA();
 
 const STORAGE_KEY = 'weddingplan_dimas_laily_v1';
-const DARK_MODE_KEY = 'wp_dark_mode';
 
-function applyDarkMode(isDark) {
-  document.body.classList.toggle('dark-mode', isDark);
-  const icon = document.getElementById('dark-mode-icon');
-  if (icon) {
-    icon.className = isDark ? 'fa-solid fa-sun text-base text-gold' : 'fa-solid fa-moon text-base';
-  }
-  const settingsBtn = document.getElementById('settings-dark-mode-btn');
-  if (settingsBtn) {
-    settingsBtn.textContent = isDark ? 'Nonaktifkan' : 'Aktifkan';
-  }
-  const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#151B14' : '#6A8D5E');
-}
-
-function toggleDarkMode() {
-  const isDark = !document.body.classList.contains('dark-mode');
-  localStorage.setItem(DARK_MODE_KEY, isDark ? '1' : '0');
-  applyDarkMode(isDark);
-  showToast(isDark ? 'Mode Gelap (Dark Matcha) aktif.' : 'Mode Terang (Matcha) aktif.', 'info');
-}
-
-applyDarkMode(localStorage.getItem(DARK_MODE_KEY) === '1');
+// Pastikan tema lama dark mode ikut dibersihkan dari penyimpanan browser
+localStorage.removeItem('wp_dark_mode');
+document.body.classList.remove('dark-mode');
 
 function getRelativeDateISO(offsetDays) {
   const d = new Date();
@@ -520,9 +500,6 @@ document.getElementById('logout-btn').addEventListener('click', () => {
   document.getElementById('main-app').classList.add('hidden');
   document.getElementById('auth-screen').classList.remove('hidden');
 });
-
-document.getElementById('dark-mode-toggle').addEventListener('click', toggleDarkMode);
-document.getElementById('settings-dark-mode-btn').addEventListener('click', toggleDarkMode);
 
 document.querySelectorAll('.nav-tab').forEach(btn => {
   btn.addEventListener('click', () => {
