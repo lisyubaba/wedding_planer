@@ -47,11 +47,11 @@ export async function connectFirebase({ onRemoteUpdate, onStatusChange, onInitia
       }
     }, (err) => {
       console.warn('Cloud sync error:', err);
-      onStatusChange?.('Cek Rules Firebase', 'Pastikan Firestore Database & Anonymous Login sudah diaktifkan di Firebase Console.', 'warning');
+      onStatusChange?.('Cek Rules Firebase', `Error Firestore: ${err.code || err.message}`, 'warning');
     });
   } catch (e) {
     console.warn('Berjalan dalam mode offline/lokal:', e);
-    onStatusChange?.('Local / Offline', 'Belum terhubung ke cloud. Data tersimpan aman secara lokal.', 'offline');
+    onStatusChange?.('Local / Offline', `Error: ${e.code || e.message || 'Gagal konek ke Firebase'}`, 'offline');
   }
 }
 
